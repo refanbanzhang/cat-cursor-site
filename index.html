@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CatCursor — 把光标换成一只猫 · macOS 猫咪光标</title>
-<meta name="description" content="CatCursor 是一款 macOS 菜单栏常驻小工具：隐藏系统箭头，让源站原版黑猫成为屏幕上唯一的指针。16 个动作、7 款皮肤、毛线球物理、五重恢复兜底，零网络请求。">
+<title>CatCursor — 光标照旧，多一只猫跟着 · macOS 猫咪跟随</title>
+<meta name="description" content="CatCursor 是一款 macOS 菜单栏常驻小工具：系统原生光标照常显示，一只源站原版黑猫跟在光标右下后方——不隐藏光标、不拦截鼠标、零权限即可用。16 个动作、7 款皮肤、毛线球物理，单帧渲染 ≈ 2.7ms。">
 <meta name="theme-color" content="#F3F5F9">
 <meta property="og:type" content="website">
-<meta property="og:title" content="CatCursor — 把光标换成一只猫">
-<meta property="og:description" content="macOS 菜单栏常驻：隐藏系统箭头，一只黑猫成为唯一指针。原生 AppKit + JavaScriptCore，单帧渲染 ≈ 2.7ms。">
+<meta property="og:title" content="CatCursor — 光标照旧，多一只猫跟着">
+<meta property="og:description" content="macOS 菜单栏常驻：原生箭头照常显示，一只黑猫跟在光标右下后方。不接管、不拦截、零权限即可用，单帧渲染 ≈ 2.7ms。">
 <meta property="og:url" content="https://refanbanzhang.github.io/cat-cursor-site/">
 <meta property="og:image" content="https://refanbanzhang.github.io/cat-cursor-site/assets/preview-closeup.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -69,7 +69,7 @@ img{display:block;max-width:100%}
 .nav-links a.gh svg{width:15px;height:15px}
 
 /* ---------- Hero ---------- */
-.hero{padding:66px 0 34px}
+.hero{padding:56px 0 34px}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:56px;align-items:center}
 .badge{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:600;color:var(--ink-2);background:#fff;border:1px solid var(--line);padding:7px 14px 7px 11px;border-radius:999px;box-shadow:var(--shadow-sm)}
 .badge .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(232,179,58,.22);animation:pulse 2.4s ease-in-out infinite}
@@ -77,8 +77,8 @@ img{display:block;max-width:100%}
 .hero h1{font-size:clamp(42px,5.9vw,76px);line-height:1.06;letter-spacing:-.032em;font-weight:800;margin:22px 0 0}
 .mark{position:relative;display:inline-block;padding:0 .06em}
 .mark::after{content:"";position:absolute;left:0;right:0;bottom:.07em;height:.3em;background:var(--gold);border-radius:6px;z-index:-1;transform:skewX(-8deg)}
-.hero h1 small{display:block;font-size:clamp(15px,1.35vw,18px);font-weight:550;letter-spacing:0;color:var(--muted);margin-top:20px;line-height:1.6;max-width:440px}
-.hero p.lead{font-size:17px;color:var(--muted);margin-top:22px;max-width:520px;line-height:1.8}
+.hero h1 small{display:block;font-size:clamp(15px,1.35vw,18px);font-weight:550;letter-spacing:0;color:var(--muted);margin-top:20px;line-height:1.6;max-width:460px}
+.hero p.lead{font-size:17px;color:var(--muted);margin-top:22px;max-width:540px;line-height:1.8}
 .hero p.lead b{color:var(--ink);font-weight:650}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .btn{display:inline-flex;align-items:center;gap:9px;font-size:15px;font-weight:680;padding:14px 24px;border-radius:999px;transition:transform .18s,box-shadow .18s,background .18s;white-space:nowrap}
@@ -103,10 +103,8 @@ img{display:block;max-width:100%}
 .stage-bar .live{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--gold-deep);background:var(--gold-soft);padding:3px 9px;border-radius:999px}
 .canvas{
   position:relative;aspect-ratio:1/1;border-radius:24px;overflow:hidden;
-  background:
-    radial-gradient(circle at 50% 44%, #F2F5FA 0%, #E8EDF5 70%, #E2E8F1 100%);
-  isolation:isolate;
-  touch-action:none;
+  background:radial-gradient(circle at 50% 44%, #F2F5FA 0%, #E8EDF5 70%, #E2E8F1 100%);
+  isolation:isolate;touch-action:none;
   -webkit-user-select:none;user-select:none;
 }
 .canvas::before{
@@ -120,6 +118,14 @@ img{display:block;max-width:100%}
 @media (hover:hover) and (pointer:fine){
   .canvas{cursor:none}
 }
+.arrow{
+  position:absolute;left:0;top:0;width:26px;height:31px;z-index:4;pointer-events:none;
+  opacity:0;transition:opacity .2s;will-change:transform;
+  filter:drop-shadow(0 2px 2px rgba(0,0,0,.28));
+}
+.canvas.active .arrow{opacity:1}
+.arrow.tap{animation:arrowtap .26s ease-out}
+@keyframes arrowtap{0%{scale:1}35%{scale:.82}100%{scale:1}}
 .cat-wrap{
   position:absolute;left:50%;top:50%;width:66%;aspect-ratio:1/1;
   transform:translate(-50%,-50%);
@@ -145,15 +151,6 @@ img{display:block;max-width:100%}
 }
 .bubble::after{content:"";position:absolute;left:16%;bottom:-8px;width:12px;height:12px;background:#fff;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg)}
 .bubble.show{transform:scale(1) rotate(-4deg);opacity:1}
-.ring{
-  position:absolute;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;z-index:3;
-  pointer-events:none;opacity:0;transition:opacity .25s;will-change:transform;
-}
-.ring::before{content:"";position:absolute;inset:0;border-radius:50%;border:2.5px solid var(--ink);box-shadow:0 0 0 3px rgba(232,179,58,.95), 0 2px 10px rgba(0,0,0,.25)}
-.ring::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--ink)}
-.canvas.active .ring{opacity:1}
-.ring.tap{animation:tap .28s ease-out}
-@keyframes tap{0%{box-shadow:0 0 0 0 rgba(232,179,58,.7)}100%{box-shadow:0 0 0 16px rgba(232,179,58,0)}}
 .chip{
   position:absolute;z-index:5;display:inline-flex;align-items:center;gap:6px;
   background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
@@ -176,7 +173,7 @@ img{display:block;max-width:100%}
   white-space:nowrap;pointer-events:none;transition:opacity .4s;
 }
 .canvas.active .hint{opacity:0}
-.yarn{position:absolute;right:5%;bottom:9%;width:17%;z-index:1;pointer-events:none;opacity:.95}
+.yarn{position:absolute;left:5%;bottom:9%;width:17%;z-index:1;pointer-events:none;opacity:.95}
 
 /* ---------- Sections ---------- */
 section{padding:72px 0 0}
@@ -184,7 +181,7 @@ section{padding:72px 0 0}
 .eyebrow{font-family:var(--mono);font-size:12px;font-weight:650;letter-spacing:.16em;color:var(--gold-deep);text-transform:uppercase;display:flex;align-items:center;gap:10px}
 .eyebrow::before{content:"";width:22px;height:2px;background:var(--gold);border-radius:2px}
 h2{font-size:clamp(30px,3.8vw,44px);line-height:1.16;letter-spacing:-.025em;font-weight:800;margin-top:12px}
-.sec-head p{color:var(--muted);font-size:16px;margin-top:14px;max-width:600px;line-height:1.8}
+.sec-head p{color:var(--muted);font-size:16px;margin-top:14px;max-width:620px;line-height:1.8}
 
 /* ---------- Bento ---------- */
 .bento{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
@@ -195,12 +192,11 @@ h2{font-size:clamp(30px,3.8vw,44px);line-height:1.16;letter-spacing:-.025em;font
   position:relative;overflow:hidden;
 }
 .card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
-.s4{grid-column:span 4}.s2{grid-column:span 2}
+.s4{grid-column:span 4}.s2{grid-column:span 2}.s6{grid-column:span 6}
 .ico{width:42px;height:42px;border-radius:13px;background:var(--gold-soft);color:var(--gold-deep);display:grid;place-items:center;margin-bottom:16px}
 .ico svg{width:22px;height:22px}
 .card h3{font-size:19px;font-weight:750;letter-spacing:-.01em}
 .card p{font-size:14.5px;color:var(--muted);margin-top:8px;line-height:1.72}
-.card p + p{margin-top:6px}
 .tag{display:inline-block;font-family:var(--mono);font-size:12px;font-weight:600;color:var(--ink-2);background:#F1F3F8;border:1px solid var(--line);padding:1px 7px;border-radius:6px;white-space:nowrap}
 .card.feature{padding-bottom:26px}
 .pipe{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:22px}
@@ -211,19 +207,15 @@ h2{font-size:clamp(30px,3.8vw,44px);line-height:1.16;letter-spacing:-.025em;font
 .perf div strong{display:block;font-family:var(--mono);font-size:20px;letter-spacing:-.02em}
 .perf div span{font-size:12px;color:var(--faint)}
 .card.dark-card{background:linear-gradient(160deg,#15171D,#0B0C10);border-color:rgba(255,255,255,.08);color:#F4F5F7}
-.s6{grid-column:span 6}
 .card.dark-card.wide{display:flex;align-items:center;gap:24px;padding:26px 30px}
-.card.dark-card.wide .ico{margin-bottom:0;flex:none}
+.card.dark-card.wide .ico{margin-bottom:0;flex:none;background:rgba(232,179,58,.14);color:var(--gold)}
 .card.dark-card.wide .dtext{min-width:0}
-.card.dark-card.wide h3{white-space:nowrap}
-.card.dark-card.wide p{margin-top:4px;max-width:760px}
-.card.dark-card h3{color:#fff}
-.card.dark-card p{color:#A7AEBC}
-.card.dark-card .ico{background:rgba(232,179,58,.14);color:var(--gold)}
+.card.dark-card.wide h3{color:#fff;white-space:nowrap}
+.card.dark-card.wide p{color:#A7AEBC;margin-top:4px;max-width:780px}
 .card.dark-card .tag{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.1);color:#DDE1E8}
 
 /* ---------- Gallery ---------- */
-.gal{display:grid;grid-template-columns:1.35fr 1fr;gap:18px}
+.gal{display:grid;grid-template-columns:1.2fr 1fr;gap:18px}
 .gal .card{padding:14px 14px 18px}
 .shot{border-radius:18px;overflow:hidden;background:#E9EDF2;border:1px solid var(--line)}
 .shot img{width:100%;height:auto}
@@ -231,15 +223,20 @@ h2{font-size:clamp(30px,3.8vw,44px);line-height:1.16;letter-spacing:-.025em;font
 .figcap b{font-size:15.5px;font-weight:700}
 .figcap span{font-size:13px;color:var(--muted)}
 .gal .wide{grid-column:1 / -1}
-.menu-card{display:grid;grid-template-columns:1fr 1.05fr;gap:30px;align-items:center;padding:30px 30px 30px 34px}
-.menu-card h3{font-size:21px;margin-top:10px;letter-spacing:-.015em}
-.menu-card p{margin-top:10px;font-size:14.5px;line-height:1.8;color:var(--muted)}
+.split-card{display:grid;grid-template-columns:1fr 1.08fr;gap:30px;align-items:center;padding:30px 30px 30px 34px}
+.split-card h3{font-size:21px;margin-top:10px;letter-spacing:-.015em}
+.split-card p{margin-top:10px;font-size:14.5px;line-height:1.8;color:var(--muted)}
+.split-card .shot{padding:0;background:#EBEEF3}
+.split-card.rev{grid-template-columns:1.08fr 1fr}
+.split-card.rev .mtext{order:2}
+.split-card.rev .shot{order:1}
+.split-card .shot.small{max-width:380px;margin:0 auto;width:100%}
 .mnum{display:flex;align-items:center;gap:14px;margin-top:18px;padding-top:16px;border-top:1px dashed var(--line-2)}
 .mnum strong{font-family:var(--mono);font-size:24px;letter-spacing:-.03em;color:var(--gold-deep);white-space:nowrap}
 .mnum span{font-size:12.5px;color:var(--faint)}
 
 /* ---------- Keys ---------- */
-.keys{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}
+.keys{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
 .keys .card{padding:28px}
 .keylist{display:flex;flex-direction:column}
 .keyrow{display:flex;align-items:center;gap:16px;padding:13px 0;border-bottom:1px solid var(--line)}
@@ -253,18 +250,14 @@ kbd{
 .keyrow .kdesc{font-size:14.5px;color:var(--muted)}
 .keyrow .kdesc b{color:var(--ink);font-weight:650}
 .keynote{margin-top:20px;padding-top:16px;border-top:1px dashed var(--line-2);font-size:12.5px;color:var(--faint);line-height:1.7}
-.presets{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
-.preset{background:#F7F8FB;border:1px solid var(--line);border-radius:16px;padding:16px}
-.preset .p-tag{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--gold-deep);letter-spacing:.08em}
-.preset h4{font-size:15.5px;margin:4px 0 6px;font-weight:750}
-.preset p{font-size:13px;color:var(--muted);line-height:1.65}
-.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .act{display:inline-flex;align-items:baseline;gap:5px;font-size:13.5px;font-weight:600;background:#F7F8FB;border:1px solid var(--line);border-radius:999px;padding:6px 13px}
 .act i{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--faint);font-weight:500}
 
 /* ---------- Install ---------- */
 .install{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;align-items:start}
 .steps{counter-reset:s;display:flex;flex-direction:column;gap:14px}
+.steps,.side > *{min-width:0}
 .step{background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px 24px 20px 66px;position:relative;box-shadow:var(--shadow-sm)}
 .step::before{
   counter-increment:s;content:counter(s);
@@ -282,7 +275,6 @@ kbd{
 .code .c{color:#7C8699}
 .code .g{color:var(--gold)}
 .side{display:flex;flex-direction:column;gap:14px;min-width:0}
-.steps,.side > *{min-width:0}
 .req{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px 24px;box-shadow:var(--shadow-sm)}
 .req h4{font-size:15px;font-weight:750;margin-bottom:10px}
 .req ul{list-style:none;display:flex;flex-direction:column;gap:9px}
@@ -331,16 +323,17 @@ footer{padding:44px 0 64px}
   .hero-grid{grid-template-columns:1fr;gap:40px}
   .stage{max-width:560px;margin:0 auto;width:100%}
   .bento{grid-template-columns:repeat(2,1fr)}
-  .s4,.s2{grid-column:span 2}
-  .s6{grid-column:span 2}
+  .s4,.s2,.s6{grid-column:span 2}
   .gal,.keys,.install{grid-template-columns:1fr}
-  .menu-card{grid-template-columns:1fr}
+  .split-card,.split-card.rev{grid-template-columns:1fr}
+  .split-card.rev .mtext{order:1}
+  .split-card.rev .shot{order:2}
   .darkpanel{grid-template-columns:1fr;padding:38px 30px;gap:28px}
   .nav-links a:not(.gh){display:none}
 }
 @media (max-width:560px){
   .wrap{width:calc(100% - 32px)}
-  .hero{padding-top:44px}
+  .hero{padding-top:40px}
   .bento{grid-template-columns:1fr}
   .s4,.s2,.s6{grid-column:span 1}
   .card.dark-card.wide{flex-direction:column;align-items:flex-start;gap:14px}
@@ -349,7 +342,6 @@ footer{padding:44px 0 64px}
   .stats{gap:20px}
   .perf{gap:14px 18px}
   .perf strong{font-size:18px;white-space:nowrap}
-  .presets{grid-template-columns:1fr}
   .stage{padding:7px;border-radius:26px}
   .step{padding:18px 18px 18px 58px}
   .step::before{left:16px;top:18px;width:28px;height:28px}
@@ -368,12 +360,12 @@ footer{padding:44px 0 64px}
   <div class="wrap nav-in">
     <a class="brand" href="#top" aria-label="CatCursor 首页">
       <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#E8B33A"/><path d="M12 30 C10 24 15 21 19 22 L17 9 Q17 7 19 8 L29 18 Q32 17 35 18 L45 8 Q47 7 47 9 L45 22 C49 21 54 24 52 30 C55 40 51 52 40 54 Q32 56 24 54 C13 52 9 40 12 30 Z" fill="#0C0D10"/><circle cx="24" cy="35" r="5.4" fill="#fff"/><circle cx="40" cy="35" r="5.4" fill="#fff"/><circle cx="24.6" cy="35.4" r="2.6" fill="#0C0D10"/><circle cx="39.4" cy="35.4" r="2.6" fill="#0C0D10"/></svg>
-      CatCursor <span class="ver">v1.0.2</span>
+      CatCursor <span class="ver">v1.0.4</span>
     </a>
     <nav class="nav-links" aria-label="主导航">
       <a href="#features">特性</a>
       <a href="#gallery">图鉴</a>
-      <a href="#keys">快捷键</a>
+      <a href="#keys">操作</a>
       <a href="#install">安装</a>
       <a class="gh" href="https://github.com/refanbanzhang/cat-cursor" target="_blank" rel="noopener">
         <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
@@ -386,12 +378,12 @@ footer{padding:44px 0 64px}
 <main id="top">
 
 <!-- ================= HERO ================= -->
-<section class="hero" style="padding-top:60px">
+<section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <span class="badge"><span class="dot"></span>macOS 14+ · 菜单栏常驻 · 原生 AppKit</span>
-      <h1>把光标，<br>换成一只<span class="mark">猫</span>。<small>隐藏系统箭头，让黑猫成为屏幕上唯一的指针。</small></h1>
-      <p class="lead">它跟着你走、跑、跳；你停下，它就坐着、趴下、睡着；你晃鼠标，它会转圈冒出爱心；你点一下，它伸爪拍下去。<b>源站原版黑猫矢量渲染</b>，单帧只要 <b>≈ 2.7ms</b>，零网络请求。</p>
+      <span class="badge"><span class="dot"></span>macOS 14+ · 菜单栏常驻 · 无需任何权限</span>
+      <h1>光标照旧，<br>多一只<span class="mark">猫</span>跟着。<small>系统原生箭头始终显示，一只黑猫跟在光标右下后方。</small></h1>
+      <p class="lead">它跟着你走、跑、停；你停下，它就坐下、趴下、睡着；你晃鼠标，它转圈冒爱心；你点一下，它伸爪拍下去。<b>不隐藏光标、不拦截鼠标、不接管任何系统行为</b>——装好就能看到猫。源站原版黑猫矢量渲染，单帧 <b>≈ 2.7ms</b>，零网络请求。</p>
       <div class="cta">
         <a class="btn btn-gold" href="https://github.com/refanbanzhang/cat-cursor" target="_blank" rel="noopener">
           <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
@@ -403,7 +395,7 @@ footer{padding:44px 0 64px}
         <div class="stat"><strong>16</strong><span>原版动作</span></div>
         <div class="stat"><strong>7</strong><span>皮肤与隐藏动物</span></div>
         <div class="stat"><strong>≈2.7ms</strong><span>单帧渲染</span></div>
-        <div class="stat"><strong>0</strong><span>网络请求</span></div>
+        <div class="stat"><strong>0</strong><span>需要权限</span></div>
       </div>
     </div>
 
@@ -412,37 +404,33 @@ footer{padding:44px 0 64px}
       <div class="stage-bar">
         <span class="dots"><i></i><i></i><i></i></span>
         <span class="t">CatCursor — 实时演示</span>
-        <span class="live">60 fps</span>
+        <span class="live">原生箭头常显</span>
       </div>
-      <div class="canvas" id="canvas" role="img" aria-label="交互演示：一只贴纸风黑猫会跟随你的鼠标移动，点击它会跳起来喵一声">
-        <div class="ring" id="ring" aria-hidden="true"></div>
+      <div class="canvas" id="canvas" role="img" aria-label="交互演示：原生箭头照常显示，一只贴纸风黑猫跟在箭头右下后方；点击会让它跳起来喵一声">
+        <svg class="arrow" id="arrow" viewBox="0 0 22 26" aria-hidden="true">
+          <path d="M1.5 1 L1.5 20 L6 15.6 L9 22.4 L12 21 L9.1 14.4 L15.4 14.4 Z" fill="#0B0C10" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
 
         <div class="cat-wrap" id="catWrap" aria-hidden="true">
           <div class="bubble" id="bubble">MEOW</div>
           <svg class="cat-svg" viewBox="-180 -190 360 360" aria-hidden="true">
             <defs>
               <g id="cat-shapes">
-                <!-- tail -->
                 <path d="M 28 30 C 58 32, 96 10, 98 -28 C 99 -56, 84 -82, 62 -84 C 50 -85, 42 -76, 44 -65 C 46 -56, 55 -52, 62 -57 C 74 -65, 82 -50, 80 -34 C 76 -6, 54 8, 26 8 Z"/>
-                <!-- body -->
                 <path d="M -58 14 C -62 -20, -36 -48, 2 -48 C 44 -48, 72 -22, 68 12 C 65 40, 38 56, 6 56 C -28 56, -54 42, -58 14 Z"/>
-                <!-- legs -->
                 <rect x="-54" y="34" width="25" height="50" rx="12.5"/>
                 <rect x="-18" y="42" width="25" height="42" rx="12.5"/>
                 <rect x="20" y="44" width="25" height="40" rx="12.5"/>
                 <rect x="46" y="32" width="23" height="38" rx="11.5"/>
-                <!-- head with ears -->
                 <path d="M -88 -42 C -92 -62, -82 -79, -69 -85 L -65 -119 C -64 -125, -57 -126, -55 -119 L -45 -93 C -40 -91, -34 -91, -29 -93 L -15 -121 C -12 -127, -6 -125, -6 -119 L -1 -81 C 7 -64, 6 -43, 0 -29 C -8 -9, -30 1, -47 0 C -71 -1, -85 -20, -88 -42 Z"/>
               </g>
             </defs>
 
-            <!-- ground shadow -->
             <ellipse class="cat-shadow" cx="6" cy="92" rx="96" ry="15"/>
 
             <g class="cat-bounce" id="catBounce">
               <use class="cat-outline" href="#cat-shapes"/>
               <use class="cat-fill" href="#cat-shapes"/>
-              <!-- eyes -->
               <g id="eyesLook">
                 <g class="eyes-blink" id="eyesBlink">
                   <ellipse cx="-62" cy="-51" rx="11" ry="12.5" fill="#E8B33A"/>
@@ -462,11 +450,11 @@ footer{padding:44px 0 64px}
           <path d="M72 44 C 82 48, 92 58, 98 68 M 78 36 C 88 42, 96 50, 102 60 M 88 32 C 95 40, 100 46, 104 54" fill="none" stroke="#C9911F" stroke-width="2.2" stroke-linecap="round" opacity=".75"/>
         </svg>
 
-        <span class="chip c1"><b>⌥M</b> 让它喵一声</span>
-        <span class="chip c2">闲置 1s → 坐下</span>
-        <span class="chip c3">右键菜单区 → 缩到 58%</span>
-        <span class="chip c4">毛线球可以拖着玩</span>
-        <span class="hint">移动鼠标 · 点击（或轻触）让它跳一下</span>
+        <span class="chip c1">零权限即可用</span>
+        <span class="chip c2">原生光标始终显示</span>
+        <span class="chip c3">左键 → 左拍</span>
+        <span class="chip c4">滚轮 → 翻滚</span>
+        <span class="hint">移动鼠标：箭头照旧，猫跟在右下后方 · 点击让它拍一爪</span>
       </div>
     </div>
   </div>
@@ -477,15 +465,15 @@ footer{padding:44px 0 64px}
   <div class="wrap">
     <div class="sec-head reveal">
       <div class="eyebrow">01 — 特性</div>
-      <h2>不只是一层贴图，<br>是一只有脾气的猫。</h2>
-      <p>从矢量渲染到毛线球物理，从闲置打盹到五重恢复兜底，全部用原生框架手写，没有第三方依赖。</p>
+      <h2>不抢你的光标，<br>只是陪你上班。</h2>
+      <p>原生光标、右键菜单、拖拽、滚轮 100% 由 macOS 负责；猫只做一件事——在你的光标右下后方，把十六种小动作演好。</p>
     </div>
 
     <div class="bento">
       <article class="card feature s4 reveal" style="--d:.02s">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg></div>
         <h3>源站原版黑猫，逐像素同源</h3>
-        <p>不重画、不近似。用 <span class="tag">JavaScriptCore</span> 直接运行原版 <span class="tag">CatPose / CatRig / CatClips</span>，自写的 Mock Canvas2D 把每次绘制转录成指令流，再由 <span class="tag">CGContext</span> 逐条回放成矢量图形。</p>
+        <p>不重画、不近似。用 <span class="tag">JavaScriptCore</span> 直接运行原版 <span class="tag">CatPose / CatRig / CatClips</span>，自写的 Mock Canvas2D 把每次绘制转录成指令流，再由 <span class="tag">CGContext</span> 逐条回放成矢量图形；JS 桥不可用时自动退回 Swift 手绘兜底猫。</p>
         <div class="pipe">
           <span class="node gold">CatPose · CatRig · CatClips</span>
           <span class="arr">→</span>
@@ -496,57 +484,57 @@ footer{padding:44px 0 64px}
         <div class="perf">
           <div><strong>≈ 2.7ms</strong><span>单帧渲染（p95 ≈ 4.6ms）</span></div>
           <div><strong>13K–17K</strong><span>每帧浮点指令</span></div>
-          <div><strong>全局重绘</strong><span>脏矩形裁剪 + Retina</span></div>
+          <div><strong>120Hz</strong><span>DisplayLink 刷新 + 脏矩形</span></div>
         </div>
       </article>
 
       <article class="card s2 reveal" style="--d:.06s">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.5 9c4 2 13 3 17 1M5 17c3-4 10-6 15-3M9 3.5c3 3 5 9 5 16.5"/></svg></div>
-        <h3>会记仇的毛线球</h3>
-        <p>重力 1500、弹性 0.72、15 节点 Verlet 绳尾。抓起来拖、甩出去、扔到屏幕边缘会弹回来，被拍飞、被猫撞开。命中球时左键会被吞掉，不会误拖背后的窗口。</p>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l14 8-6.2 1.6L10 19 5 3Z"/></svg></div>
+        <h3>原生光标，始终是你熟悉的样子</h3>
+        <p>从不调用隐藏光标的 API：启动、退出、信号清理、睡眠唤醒时只确保原生光标可见。箭头、I 形、手形、缩放全部由 macOS 原生负责，再也没有箭头和猫拉锯、闪烁的问题。</p>
       </article>
 
       <article class="card s2 reveal" style="--d:.1s">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg></div>
-        <h3>16 个动作 + 闲置链</h3>
-        <p>走、跑、坐、趴、睡、醒来、左右拍、双拍、翻滚、伸懒腰、转圈、摔倒、喵……静止 1s 坐下、2.2s 趴下、再睡；移动超过 5pt 立刻醒来。</p>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 7.5-2"/></svg></div>
+        <h3>零权限，装上就能看到猫</h3>
+        <p>跟随与渲染只轮询光标坐标，不需要辅助功能、输入监控或屏幕录制。「辅助功能」仅用于<b style="color:var(--ink)">可选</b>的拍爪 / 翻滚互动，不授权也照常跟随，只是点击时不拍爪。</p>
       </article>
 
       <article class="card s2 reveal" style="--d:.14s">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1.5 3-1.5 4-1.5 6.5A3.5 3.5 0 0 0 14 13c1.5-1 2-2.5 2-3 2 2 3 4.5 3 7a7 7 0 0 1-14 0c0-3.5 2.5-5.5 3.5-8 .8-2 2.5-4.5 3.5-6Z"/></svg></div>
-        <h3>摇一摇，有惊喜</h3>
-        <p>轻轻来回摇：呼噜转圈冒爱心 <span class="tag">purr360</span>；1 秒内猛摇 4 下以上：旋转摔倒、冒出星星和螺旋眼 <span class="tag">spinFall</span>。</p>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l7 7-7 7M13 4l7 7-7 7"/></svg></div>
+        <h3>右下后方，留足净空</h3>
+        <p>猫身落在光标右下后方（默认约 +63, +24pt），左缘与原生箭头保持 ≥16pt 净空，绝不遮挡。240Hz 子步 + 高刚度临界阻尼弹簧 + 速度前馈，跟手不拖沓；贴近屏幕边缘自动夹紧在可见区内。</p>
       </article>
 
       <article class="card s2 reveal" style="--d:.18s">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2.5"/><path d="M3 9h18M8 13h8"/></svg></div>
-        <h3>原生菜单也不挡猫</h3>
-        <p>右键弹出原生菜单时，猫不消失、也不让位，而是平滑缩到 58%，并始终画在系统菜单之上；面板穿透点击，菜单照常可用。</p>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1.5 3-1.5 4-1.5 6.5A3.5 3.5 0 0 0 14 13c1.5-1 2-2.5 2-3 2 2 3 4.5 3 7a7 7 0 0 1-14 0c0-3.5 2.5-5.5 3.5-8 .8-2 2.5-4.5 3.5-6Z"/></svg></div>
+        <h3>拍爪与翻滚，只是旁听</h3>
+        <p>左键左拍、右键右拍（原生菜单照常弹出）、中键双拍、滚轮翻滚。观察者用 <span class="tag">.listenOnly</span> 只读旁路创建，系统层面保证无法消费或改写事件：不吞点击、不延迟、不改点击计数。</p>
       </article>
 
       <article class="card s2 reveal" style="--d:.22s">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></div>
-        <h3>该让位时一定让位</h3>
-        <p>遇到菜单栏、Dock、密码输入框、锁屏睡眠或你按住 Option，猫立刻淡出并把系统箭头还给你。五重恢复兜底：独立 Tap 线程看门狗、紧急热键、信号清理、启动自检。</p>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.5 9c4 2 13 3 17 1M5 17c3-4 10-6 15-3M9 3.5c3 3 5 9 5 16.5"/></svg></div>
+        <h3>会记仇的毛线球</h3>
+        <p>重力 1500、弹性 0.72、15 节点 Verlet 绳尾、3D 滚动纹路。被猫走过撞开，被拍爪击飞（双拍 ×1.4），碰到屏幕边缘弹回来。因为不拦截点击，毛线球不能抓取拖拽——这是「不改写鼠标行为」的代价。</p>
       </article>
 
       <article class="card s2 reveal" style="--d:.26s">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M4 7l2.5 2.5M17.5 14.5 20 17M4 17l2.5-2.5M17.5 9.5 20 7"/><circle cx="12" cy="12" r="4"/></svg></div>
-        <h3>菜单栏里的小控制台</h3>
-        <p>7 款皮肤、4 档大小、4 档音量、音效与摇晃开关、预设 A/B、开机自启、调试面板，全部收在菜单栏的猫头图标里。</p>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg></div>
+        <h3>坐下、睡着，一晃就转圈</h3>
+        <p>16 个动作 + 闲置链：静止 1s 坐下、2.2s 趴下、再睡；一动超过 5pt 立刻醒来。轻摇呼噜转圈冒爱心 <span class="tag">purr360</span>；1 秒内猛摇 4 下旋转摔倒、冒星星和螺旋眼 <span class="tag">spinFall</span>。</p>
       </article>
 
       <article class="card s2 reveal" style="--d:.3s">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h4"/></svg></div>
-        <h3>桌面上留一行喵</h3>
-        <p>首次启动可以创建 <span class="tag">~/Desktop/meow.txt</span> 彩蛋；同名文件已存在就另存 <span class="tag">meow 2.txt</span>，绝不覆盖；不是它写的就不让删。</p>
+        <h3>菜单栏里的猫头控制台</h3>
+        <p>7 款皮肤、4 档大小、4 档音量、音效与摇晃开关、开机自启、Load / 喵、调试面板全在菜单里。首次启动还能在桌面留一行 <span class="tag">~/Desktop/meow.txt</span> 彩蛋；同名文件已存在就另存 <span class="tag">meow 2.txt</span>，绝不覆盖。</p>
       </article>
 
-      <article class="card dark-card wide s6 reveal" style="--d:.34s">
+      <article class="card dark-card wide s6 reveal" style="--d:.38s">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
         <div class="dtext">
           <h3>零网络，零遥测，零第三方依赖</h3>
-          <p>全工程没有任何网络代码：不监听键盘、不截屏、不统计、不检查更新；事件 Tap 的掩码只有鼠标。只用了系统自带的 AppKit / CoreGraphics / JavaScriptCore / AVAudioEngine。</p>
+          <p>全工程没有任何网络代码：不监听键盘、不截屏、不统计、不检查更新。只用公开 API 与系统自带的 AppKit / CoreGraphics / JavaScriptCore / AVAudioEngine，没有私有符号，也没有一行第三方代码。</p>
         </div>
       </article>
     </div>
@@ -559,33 +547,43 @@ footer{padding:44px 0 64px}
     <div class="sec-head reveal">
       <div class="eyebrow">02 — 动作图鉴</div>
       <h2>十六种姿态，<br>七位毛茸茸的演员。</h2>
-      <p>以下图片全部来自 App 内置的 <span class="mono" style="font-size:14px;color:var(--ink-2)">--render-test</span> 离线渲染，不是后期画的示意图。</p>
+      <p>以下图片全部来自 App 内置的 <span class="mono" style="font-size:14px;color:var(--ink-2)">--render-test</span> 离线渲染，不需要任何系统权限，也不是后期画的示意图。</p>
     </div>
 
     <div class="gal">
       <figure class="card wide reveal">
-        <div class="shot"><img src="assets/preview-actions.png" alt="16 个动作拼图：idle、walk、run、sit、loading、lieDown、sleep、wake、pawLeft、pawRight、pawBoth、spinFall、purr360、stretch、meow、roll" loading="lazy" width="1080" height="935"></div>
+        <div class="shot"><img src="assets/preview-actions.png" alt="16 个动作拼图：idle、walk、run、sit、loading、lieDown、sleep、wake、pawLeft、pawRight、pawBoth、spinFall、purr360、stretch、meow、roll" loading="lazy" width="1440" height="1320"></div>
         <figcaption class="figcap"><b>16 个原版动作</b><span>走 / 跑 / 待机 / 坐下 / 趴下 / 睡觉 / 醒来 / 左拍 / 右拍 / 双拍 / 翻滚 / 转圈 / 呼噜转圈 / 旋转摔倒 / 伸懒腰 / 喵</span></figcaption>
       </figure>
 
       <figure class="card reveal" style="--d:.06s">
-        <div class="shot"><img src="assets/preview-coats.png" alt="7 款皮肤：黑猫、橘猫、棕狗、巴哥、腊肠犬、金丝仓鼠、灰兔，以及朝右、准星与金色毛线球" loading="lazy" width="1080" height="472"></div>
+        <div class="shot"><img src="assets/preview-coats.png" alt="7 款皮肤：黑猫、橘猫、棕狗、巴哥、腊肠犬、金丝仓鼠、灰兔，以及朝右黑猫与金色毛线球" loading="lazy" width="1440" height="660"></div>
         <figcaption class="figcap"><b>7 款皮肤</b><span>黑猫、橘猫，还有 5 只藏在设置里的动物：棕狗、巴哥、腊肠犬、金丝仓鼠、灰兔</span></figcaption>
       </figure>
 
       <figure class="card reveal" style="--d:.1s">
-        <div class="shot"><img src="assets/preview-closeup.png" alt="黑猫特写：金色圆眼、白色贴纸描边、肉垫准星与金色毛线球" loading="lazy" width="760" height="611"></div>
-        <figcaption class="figcap"><b>黑猫特写</b><span>金色圆眼、白色贴纸描边、肉垫准星与金色毛线球</span></figcaption>
+        <div class="shot"><img src="assets/preview-closeup.png" alt="黑猫特写：金色圆眼、白色贴纸描边与金色毛线球" loading="lazy" width="760" height="620"></div>
+        <figcaption class="figcap"><b>黑猫特写</b><span>金色圆眼、白色贴纸描边，右下角滚着一颗金色毛线球</span></figcaption>
       </figure>
 
-      <div class="card menu-card wide reveal">
+      <div class="card split-card rev wide reveal">
+        <div class="mtext">
+          <span class="eyebrow" style="letter-spacing:.12em">落位</span>
+          <h3>箭头在左上，猫在右下后方</h3>
+          <p>猫身质心 = 光标位置 + 固定偏移（默认约 <b style="color:var(--ink)">+63, +24pt</b>），左缘与原生箭头之间留出不少于 <b style="color:var(--ink)">16pt</b> 的净空，箭头永远清晰可见。光标靠近屏幕右 / 下边缘时，目标点夹紧在可见区内，猫不会跟着跑出屏幕。</p>
+          <div class="mnum"><strong>≥16pt</strong><span>原生箭头到猫身左缘的最小净空</span></div>
+        </div>
+        <div class="shot small"><img src="assets/preview-follow-gap.png" alt="跟随落位示意：模拟的原生黑色箭头在左上，黑猫坐在右下后方" loading="lazy" width="360" height="300"></div>
+      </div>
+
+      <div class="card split-card wide reveal">
         <div class="mtext">
           <span class="eyebrow" style="letter-spacing:.12em">细节</span>
           <h3>右键菜单弹出时，猫只是悄悄变小</h3>
-          <p>对齐源站交互：菜单展开期间猫不消失，也不切换成系统箭头，而是平滑缩到 <b style="color:var(--ink)">58%</b>（1 − 0.42）。即使在原生菜单之上，它依然是你唯一的指针；面板穿透点击，菜单照常可用。</p>
+          <p>原生菜单展开期间猫不消失，而是平滑缩到 <b style="color:var(--ink)">58%</b>（1 − 0.42），减少遮挡；它仍画在系统菜单之上，面板又穿透点击，所以菜单照常可用。</p>
           <div class="mnum"><strong>×0.58</strong><span>指针进入菜单区域后的缩放比例，时间常数 70ms</span></div>
         </div>
-        <div class="shot"><img src="assets/preview-menu-shrink.png" alt="右键菜单区缩放对照：常态 x1.0 与指针进入菜单区后 x0.58" loading="lazy" width="540" height="260"></div>
+        <div class="shot"><img src="assets/preview-menu-shrink.png" alt="右键菜单区缩放对照：常态 x1.0 与指针进入菜单区后 x0.58" loading="lazy" width="600" height="280"></div>
       </div>
     </div>
   </div>
@@ -597,40 +595,33 @@ footer{padding:44px 0 64px}
     <div class="sec-head reveal">
       <div class="eyebrow">03 — 快捷键与操作</div>
       <h2>手指不用离开键盘。</h2>
-      <p>全局热键走 Carbon，不依赖辅助功能以外的任何权限；<kbd style="min-width:0;padding:2px 7px">Option</kbd> 是万能逃生键。</p>
+      <p>全局热键走 Carbon，不需要任何权限；鼠标互动只读旁听，没有「接管」「逃生键」这些概念——原生行为 100% 保留。</p>
     </div>
 
     <div class="keys">
       <div class="card reveal">
         <div class="keylist">
-          <div class="keyrow"><kbd>⌘⌥Esc</kbd><span class="kdesc"><b>开启 / 关闭</b> 猫咪光标接管</span></div>
-          <div class="keyrow"><kbd>⌃⌥⇧⌘Esc</kbd><span class="kdesc"><b>紧急恢复</b>：立刻显示系统光标、放开全部鼠标拦截并退出接管</span></div>
-          <div class="keyrow"><kbd>按住 ⌥</kbd><span class="kdesc"><b>逃生键</b>：临时呼出系统真光标，松开即恢复成猫</span></div>
+          <div class="keyrow"><kbd>⌘⌥Esc</kbd><span class="kdesc"><b>显示 / 隐藏</b> 猫咪跟随</span></div>
+          <div class="keyrow"><kbd>⌃⌥⇧⌘Esc</kbd><span class="kdesc"><b>立即隐藏</b> 猫咪跟随（原生光标不受任何影响）</span></div>
           <div class="keyrow"><kbd>⌥ L</kbd><span class="kdesc"><b>Load</b>：让猫头顶转 4 秒沙滩球</span></div>
           <div class="keyrow"><kbd>⌥ M</kbd><span class="kdesc"><b>喵</b>：响亮喵；按住 <kbd style="min-width:0;padding:1px 6px">⇧</kbd> 是轻声喵</span></div>
-          <div class="keyrow"><kbd>⌥ + 右键</kbd><span class="kdesc"><b>强制原生</b>：按住 Option 再点右键 / 中键 / 滚轮，走系统原生行为</span></div>
         </div>
-        <p class="keynote">以上热键都由 Carbon 的 <span class="mono">RegisterEventHotKey</span> 注册，无论哪个 App 在前台都生效；松开 Option 后约 30ms 恢复成猫。</p>
-      </div>
-
-      <div class="card reveal" style="--d:.08s">
-        <h3 style="font-size:17px;font-weight:750">两个一键预设</h3>
-        <div class="presets">
-          <div class="preset">
-            <span class="p-tag">PRESET A · 默认</span>
-            <h4>日常可用</h4>
-            <p>正常点击原样透传，右键放行弹菜单，滚轮照常滚动。猫负责好看和陪伴。</p>
-          </div>
-          <div class="preset">
-            <span class="p-tag">PRESET B</span>
-            <h4>原味娱乐</h4>
-            <p>右键只用来拍、滚轮只用来翻猫，彻底接管鼠标体验；Option 依旧是万能逃生键。</p>
-          </div>
-        </div>
-        <h3 style="font-size:17px;font-weight:750;margin-top:24px">动作一览</h3>
+        <p class="keynote">热键由 Carbon 的 <span class="mono">RegisterEventHotKey</span> 注册，无论哪个 App 在前台都生效，不需要辅助功能权限。</p>
+        <h3 style="font-size:17px;font-weight:750;margin-top:22px">动作一览</h3>
         <div class="acts">
           <span class="act">走 <i>walk</i></span><span class="act">跑 <i>run</i></span><span class="act">待机 <i>idle</i></span><span class="act">坐下 <i>sit</i></span><span class="act">趴下 <i>lieDown</i></span><span class="act">睡觉 <i>sleep</i></span><span class="act">醒来 <i>wake</i></span><span class="act">左拍 <i>pawLeft</i></span><span class="act">右拍 <i>pawRight</i></span><span class="act">双拍 <i>pawBoth</i></span><span class="act">翻滚 <i>roll</i></span><span class="act">转圈 <i>loading</i></span><span class="act">呼噜转圈 <i>purr360</i></span><span class="act">旋转摔倒 <i>spinFall</i></span><span class="act">伸懒腰 <i>stretch</i></span><span class="act">喵 <i>meow</i></span>
         </div>
+      </div>
+
+      <div class="card reveal" style="--d:.08s">
+        <h3 style="font-size:17px;font-weight:750">鼠标互动<span style="font-size:12.5px;font-weight:600;color:var(--gold-deep);background:var(--gold-soft);padding:2px 8px;border-radius:999px;margin-left:8px;vertical-align:2px">可选 · 需辅助功能授权</span></h3>
+        <div class="keylist" style="margin-top:14px">
+          <div class="keyrow"><kbd>左键</kbd><span class="kdesc"><b>左拍</b>：点击原样送达，猫同时伸左爪</span></div>
+          <div class="keyrow"><kbd>右键</kbd><span class="kdesc"><b>右拍</b>：原生右键菜单照常弹出</span></div>
+          <div class="keyrow"><kbd>中键</kbd><span class="kdesc"><b>双拍</b>：两只前爪一起拍下去</span></div>
+          <div class="keyrow"><kbd>滚轮</kbd><span class="kdesc"><b>翻滚</b>：页面照常滚动，猫跟着翻一个跟头</span></div>
+        </div>
+        <p class="keynote">观察者以 <span class="mono">.listenOnly</span> 创建，只把事件映射成动作通知：不吞事件、不延迟点击、不改变点击计数；未授权时静默降级，跟随完全不受影响。</p>
       </div>
     </div>
   </div>
@@ -642,7 +633,7 @@ footer{padding:44px 0 64px}
     <div class="sec-head reveal">
       <div class="eyebrow">04 — 安装</div>
       <h2>四步，把猫领回家。</h2>
-      <p>不需要 Xcode，只要命令行工具：构建脚本用 <span class="mono" style="font-size:14px;color:var(--ink-2)">swiftc</span> 直接编译、组装 <span class="mono" style="font-size:14px;color:var(--ink-2)">.app</span> 并签名。</p>
+      <p>不需要 Xcode，只要命令行工具：构建脚本用 <span class="mono" style="font-size:14px;color:var(--ink-2)">swiftc</span> 直接编译、自动递增版号、组装 <span class="mono" style="font-size:14px;color:var(--ink-2)">.app</span> 并签名。</p>
     </div>
 
     <div class="install">
@@ -654,16 +645,16 @@ footer{padding:44px 0 64px}
         </div>
         <div class="step">
           <h4>编译并启动</h4>
-          <p>一条命令完成编译、组装 <span class="mono">dist/CatCursor.app</span>、ad-hoc 签名并启动。</p>
+          <p>一条命令完成编译、自动递增 patch 版号、组装 <span class="mono">dist/CatCursor.app</span>、ad-hoc 签名并启动；需要升次版本号可用 <span class="mono">./build.sh --bump minor</span>。</p>
           <div class="code"><span class="c">$</span> ./build.sh <span class="g">run</span></div>
         </div>
         <div class="step">
-          <h4>授予「辅助功能」权限</h4>
-          <p>首次启动会弹出授权引导：到 <b>系统设置 → 隐私与安全性 → 辅助功能</b>，勾选 CatCursor。菜单栏出现猫头图标即表示已接管，猫会出现在光标位置。</p>
+          <h4>启动即可见猫</h4>
+          <p>菜单栏出现猫头图标，猫就在光标右下后方跟着走。<b>首次启动不需要任何授权</b>，也不会有任何系统弹窗拦你。</p>
         </div>
         <div class="step">
-          <h4>开玩，随时切换</h4>
-          <p>按 <span class="mono">⌘⌥Esc</span> 开关猫咪光标；想换皮肤、调大小、切预设，点菜单栏的猫头图标。出现任何异常，按 <span class="mono">⌃⌥⇧⌘Esc</span> 立刻恢复系统光标。</p>
+          <h4>（可选）开启拍爪与翻滚</h4>
+          <p>想要点击时猫伸爪、滚轮时翻跟头：在菜单里选「授权辅助功能…」并按引导到 <b>系统设置 → 隐私与安全性 → 辅助功能</b> 勾选 CatCursor（每秒自动识别，无需重启）。<span class="mono">⌘⌥Esc</span> 随时显示 / 隐藏。</p>
         </div>
       </div>
 
@@ -674,20 +665,20 @@ footer{padding:44px 0 64px}
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>macOS 14.0 Sonoma 及以上</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Apple Silicon / Intel（按本机架构编译）</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Command Line Tools（无需 Xcode）</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>辅助功能权限（隐藏系统箭头必需）</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>权限：跟随零权限，辅助功能仅用于可选互动</li>
           </ul>
         </div>
 
         <div class="note">
           <h4><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.4 17.5A2 2 0 0 0 4.1 20.5h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>关于 ad-hoc 签名</h4>
-          <p>本机没有开发者证书，构建脚本默认使用 ad-hoc 签名。系统按 cdhash 记录授权，<b>每次重新编译都需要重新勾选一次辅助功能</b>；可先执行 <code>tccutil reset Accessibility com.catcursor.macos</code> 清掉旧记录再重新授权。</p>
+          <p>本机没有开发者证书，构建脚本默认使用 ad-hoc 签名。重新编译后 cdhash 会变：<b>跟随功能始终可用</b>；若已授权辅助功能，拍爪 / 翻滚互动需要重新勾选一次，可先执行 <code>tccutil reset Accessibility com.catcursor.macos</code> 再重新授权。</p>
         </div>
 
         <div class="req">
           <h4>离线自测</h4>
-          <div class="code" style="margin-top:8px"><span class="c"># 43 条事件 / 状态机断言</span>
+          <div class="code" style="margin-top:8px"><span class="c"># 32 条逻辑断言</span>
 <span class="c">$</span> ./CatCursor --logic-test
-<span class="c"># 离线输出 8 张渲染对照图</span>
+<span class="c"># 离线输出 9 张渲染图</span>
 <span class="c">$</span> ./CatCursor --render-test /tmp/out</div>
         </div>
       </aside>
@@ -702,10 +693,10 @@ footer{padding:44px 0 64px}
       <div>
         <div class="eyebrow">05 — 边界与承诺</div>
         <h2>一只不联网的猫，<br>才值得放在桌面上。</h2>
-        <p class="lead">CatCursor 是一个个人学习项目：约 6000 行 Swift + 2 个内置 JS 文件，原生 AppKit / CoreGraphics / JavaScriptCore / AVAudioEngine，零第三方依赖。</p>
+        <p class="lead">CatCursor 是一个个人学习项目：原生 AppKit / CoreGraphics / JavaScriptCore / AVAudioEngine，零第三方依赖，没有私有 API。它不碰你的光标，也不碰你的鼠标事件。</p>
         <div class="limits">
           <b>已知限制与致谢</b><br>
-          自绘径向菜单 / Load 环 HUD 尚未实现；5 只隐藏动物暂无专属动作；使用了 CoreGraphics 私有符号，因此不上架 Mac App Store。<br>
+          毛线球不能抓取拖拽（那需要拦截点击，与「不改写鼠标行为」冲突）；自绘径向菜单 / Load 环 HUD 尚未实现；5 只隐藏动物暂无专属动作。<br>
           黑猫的美术、动作设计与原版代码来自 <b>@bitan_builds</b> 的网页原型，本项目仅作个人学习自用；公开分发前需取得原作者授权。
         </div>
       </div>
@@ -715,16 +706,16 @@ footer{padding:44px 0 64px}
           <div><b>不发起网络请求</b><span>没有更新检查、没有遥测、没有统计，<span class="mono" style="font-size:12px">Info.plist</span> 里没有任何网络权限声明。</span></div>
         </div>
         <div class="pledge-row">
-          <span class="pico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2.5"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 14h.01M10 14h.01M14 14h.01M18 14h.01"/></svg></span>
-          <div><b>不监听键盘</b><span>事件 Tap 的掩码只有鼠标事件，按键永远不会被猫截走。</span></div>
+          <span class="pico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l14 8-6.2 1.6L10 19 5 3Z"/></svg></span>
+          <div><b>不隐藏、不拦截、不改写</b><span>从不调用隐藏光标 API；事件观察者用 <span class="mono" style="font-size:12px">.listenOnly</span> 只读旁听，键盘事件从不触碰，系统层面保证无法消费或改写鼠标事件。</span></div>
         </div>
         <div class="pledge-row">
           <span class="pico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="2.5"/><circle cx="12" cy="13" r="3.2"/><path d="M8 6l1.5-2h5L16 6"/></svg></span>
           <div><b>不截屏、不读屏幕内容</b><span>所有画面都在自己的透明面板里重画，不抓取任何窗口图像。</span></div>
         </div>
         <div class="pledge-row">
-          <span class="pico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/></svg></span>
-          <div><b>永远有退路</b><span>紧急热键、Tap 线程看门狗、信号清理、启动自检、退出还原光标——五重兜底，猫出问题也不会把鼠标弄丢。</span></div>
+          <span class="pico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <div><b>只在你想用时出现</b><span><span class="mono" style="font-size:12px">⌘⌥Esc</span> 显示 / 隐藏，<span class="mono" style="font-size:12px">⌃⌥⇧⌘Esc</span> 立即隐藏；退出、信号、唤醒时都会确保原生光标可见——猫出任何问题，都不影响你的鼠标。</span></div>
         </div>
       </div>
     </div>
@@ -768,7 +759,7 @@ footer{padding:44px 0 64px}
   /* ---------- Interactive cat ---------- */
   var canvas = document.getElementById('canvas');
   var catWrap = document.getElementById('catWrap');
-  var ring = document.getElementById('ring');
+  var arrow = document.getElementById('arrow');
   var bubble = document.getElementById('bubble');
   var catBounce = document.getElementById('catBounce');
   var eyesLook = document.getElementById('eyesLook');
@@ -785,11 +776,10 @@ footer{padding:44px 0 64px}
 
   // pointer state (canvas-relative px)
   var ptr = { x: 0, y: 0, inside: false };
-  var ringPos = { x: 0, y: 0 };
   // cat state (offset from center)
   var cat = { x: 0, y: 0, vx: 0, vy: 0 };
   var t0 = performance.now();
-  var blinkAt = 2600, blinkUntil = 0, nextBlink = 2600;
+  var blinkUntil = 0, nextBlink = 2600;
   var meowUntil = 0;
 
   function setPointer(e){
@@ -798,9 +788,9 @@ footer{padding:44px 0 64px}
     ptr.y = e.clientY - r.top;
     if (!ptr.inside) {
       ptr.inside = true;
-      ringPos.x = ptr.x; ringPos.y = ptr.y;
       canvas.classList.add('active');
     }
+    arrow.style.transform = 'translate(' + (ptr.x - 1.8).toFixed(1) + 'px,' + (ptr.y - 1.2).toFixed(1) + 'px)';
   }
   canvas.addEventListener('pointermove', setPointer, { passive: true });
   canvas.addEventListener('pointerenter', function(e){
@@ -814,58 +804,58 @@ footer{padding:44px 0 64px}
   canvas.addEventListener('pointerdown', function(e){
     measure();
     setPointer(e);
-    ring.classList.remove('tap'); void ring.offsetWidth; ring.classList.add('tap');
+    arrow.classList.remove('tap'); void arrow.offsetWidth; arrow.classList.add('tap');
     meow();
   });
 
   function meow(){
     if (reduce) return;
-    bubble.textContent = Math.random() < .28 ? 'PURR~' : 'MEOW';
+    bubble.textContent = Math.random() < .3 ? 'PURR~' : 'MEOW';
     bubble.classList.add('show');
     meowUntil = performance.now() + 820;
     catBounce.classList.remove('pop'); void catBounce.offsetWidth; catBounce.classList.add('pop');
-    // blink of joy
     blinkUntil = performance.now() + 180;
   }
 
+  var raf = 0;
   function frame(now){
     var w = W || 1, h = H || 1;
     var cx = w / 2, cy = h / 2;
-    // walkable radius (cat center can't leave stage)
-    var maxR = Math.min(w, h) * 0.2;
+    // cat's walkable range so the whole figure stays inside the stage
+    var limX = w * 0.30, limY = h * 0.27;
+    // where the cat sits relative to the pointer (lower-right, like the app)
+    var offX = w * 0.245, offY = h * 0.15;
 
     var tx, ty;
     if (ptr.inside) {
-      // cat follows pointer, slightly above-left so the pointer stays visible
-      tx = (ptr.x - cx) * 0.94;
-      ty = (ptr.y - cy) * 0.92;
+      tx = (ptr.x - cx) + offX;
+      ty = (ptr.y - cy) + offY;
     } else {
-      // idle: slow figure-eight drift
+      // idle: slow drift near the lower-right default spot
       var t = (now - t0) / 1000;
-      tx = Math.sin(t * 0.7) * maxR * 0.6;
-      ty = Math.sin(t * 1.4) * maxR * 0.34 - maxR * 0.05;
+      tx = Math.sin(t * 0.7) * limX * 0.5;
+      ty = Math.sin(t * 1.3) * limY * 0.4 + limY * 0.15;
     }
-    var d = Math.hypot(tx, ty);
-    if (d > maxR) { tx = tx / d * maxR; ty = ty / d * maxR; }
+    if (tx > limX) tx = limX; else if (tx < -limX) tx = -limX;
+    if (ty > limY) ty = limY; else if (ty < -limY) ty = -limY;
 
-    // spring-ish follow (framerate independent)
+    // follow (framerate independent)
     var dt = Math.min(0.05, (now - (frame.last || now)) / 1000);
     frame.last = now;
-    var k = 1 - Math.exp(-dt * 7.5);
+    var k = 1 - Math.exp(-dt * 10);
     var px = cat.x, py = cat.y;
     cat.x += (tx - cat.x) * k;
     cat.y += (ty - cat.y) * k;
     cat.vx = (cat.x - px) / (dt || 0.016);
     cat.vy = (cat.y - py) / (dt || 0.016);
 
-    // tilt from horizontal velocity, clamp
-    var tilt = Math.max(-9, Math.min(9, cat.vx * 0.018));
+    var tilt = Math.max(-8, Math.min(8, cat.vx * 0.016));
     var sq = 1 + Math.min(0.04, Math.max(-0.04, cat.vy * 0.0009));
     catWrap.style.transform =
       'translate(calc(-50% + ' + cat.x.toFixed(2) + 'px), calc(-50% + ' + cat.y.toFixed(2) + 'px)) ' +
       'rotate(' + tilt.toFixed(2) + 'deg) scale(' + (1 - (sq - 1) * 0.5).toFixed(4) + ',' + sq.toFixed(4) + ')';
 
-    // eyes follow pointer relative to cat head (head ≈ 25% left, 22% up from cat center)
+    // eyes follow the pointer relative to the head (head ≈ 7.7% left, 8.8% up of canvas from cat center)
     var hx = cx + cat.x - w * 0.077, hy = cy + cat.y - h * 0.088;
     var lx = 0, ly = 0;
     if (ptr.inside) {
@@ -880,31 +870,21 @@ footer{padding:44px 0 64px}
 
     // blink
     if (now > nextBlink) { blinkUntil = now + 130; nextBlink = now + 2600 + Math.random() * 2800; }
-    var blink = now < blinkUntil;
-    eyesBlink.style.transform = blink ? 'scaleY(.08)' : 'scaleY(1)';
+    eyesBlink.style.transform = now < blinkUntil ? 'scaleY(.08)' : 'scaleY(1)';
 
-    // meow bubble hide
+    // hide meow bubble
     if (meowUntil && now > meowUntil) { bubble.classList.remove('show'); meowUntil = 0; }
 
-    // ring follow (lag a bit for springy feel)
-    if (ptr.inside) {
-      ringPos.x += (ptr.x - ringPos.x) * (1 - Math.exp(-dt * 26));
-      ringPos.y += (ptr.y - ringPos.y) * (1 - Math.exp(-dt * 26));
-      ring.style.transform = 'translate(' + ringPos.x.toFixed(1) + 'px,' + ringPos.y.toFixed(1) + 'px)';
-    }
     raf = requestAnimationFrame(frame);
   }
 
-  var raf = 0;
   if (reduce) {
-    // static pose, no loop
-    catWrap.style.transform = 'translate(-50%,-50%)';
+    catWrap.style.transform = 'translate(calc(-50% + ' + (W * 0.1).toFixed(1) + 'px), calc(-50% + ' + (H * 0.1).toFixed(1) + 'px))';
     eyesLook.setAttribute('transform', 'translate(0 0)');
   } else {
     raf = requestAnimationFrame(frame);
   }
 
-  // pause when offscreen / hidden to save battery
   document.addEventListener('visibilitychange', function(){
     if (reduce) return;
     if (document.hidden) { cancelAnimationFrame(raf); raf = 0; frame.last = 0; }
