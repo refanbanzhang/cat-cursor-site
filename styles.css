@@ -1,5 +1,5 @@
 /* ==========================================================================
-   CatCursor — 极简下载页 · macOS 15 Sequoia 风格（只保留下载面板）
+   CatCursor — 下载页 · macOS 15 Sequoia 风格（标题 + 下载面板）
    SF 字体、柔和壁纸、毛玻璃面板、系统蓝强调色
    ========================================================================== */
 :root{
@@ -56,6 +56,7 @@ main{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
 .dl-head{max-width:640px;margin-bottom:30px}
 .eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;letter-spacing:.02em;color:var(--blue-deep);text-transform:uppercase}
 .eyebrow svg{width:12px;height:12px;flex:none}
+.sec-title{font-size:clamp(30px,3.4vw,42px);font-weight:700;letter-spacing:-.02em;line-height:1.15;color:var(--ink);margin-top:10px}
 .dl-head p{font-size:16px;line-height:1.6;color:var(--ink-2);margin-top:10px;max-width:540px}
 .dl-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .dl-card{position:relative;display:flex;flex-direction:column;padding:24px 24px 22px;border-radius:18px;background:rgba(255,255,255,.86);box-shadow:0 0 0 1px var(--hairline),0 1px 2px rgba(0,0,0,.05),0 12px 28px -20px rgba(24,36,74,.28);transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s}
