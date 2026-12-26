@@ -3,14 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
 <title>CatCursor — 光标照旧，多一只猫跟着｜macOS &amp; Windows 桌面宠物</title>
 <meta name="description" content="CatCursor 是一款免费的桌面小猫：跟着你的光标散步、拍爪、翻跟头、抱毛线球，也能直接让猫当光标。支持 macOS 14+ 与 Windows 10/11，7 款形象、43 段原声。">
-<meta name="theme-color" content="#F5F1E8">
+<meta name="theme-color" content="#EDF1F9">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="CatCursor">
 <meta property="og:url" content="https://refanbanzhang.github.io/cat-cursor-site/">
 <meta property="og:title" content="CatCursor — 光标照旧，多一只猫跟着">
 <meta property="og:description" content="跟着你的光标散步、拍爪、翻跟头、抱毛线球，或者让猫直接当光标。支持 macOS 14+ 与 Windows 10/11。">
 <meta property="og:image" content="https://refanbanzhang.github.io/cat-cursor-site/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="CatCursor — 光标照旧，多一只猫跟着">
 <meta name="twitter:description" content="跟着你的光标散步、拍爪、翻跟头、抱毛线球，或者让猫直接当光标。支持 macOS 14+ 与 Windows 10/11。">
@@ -21,557 +25,90 @@
 <meta property="og:locale:alternate" content="ko_KR">
 <link rel="canonical" href="https://refanbanzhang.github.io/cat-cursor-site/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"CatCursor","applicationCategory":"UtilitiesApplication","operatingSystem":"macOS 14+, Windows 10, Windows 11","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"A tiny desktop cat that follows your cursor, swats on click, tumbles on scroll, hugs a ball of yarn, and can even become the cursor itself."}
 </script>
 </head>
-<body id="top">
-<a class="skip-link" href="#main" data-i18n="skip">跳到主要内容</a>
+<body>
+<a class="skip-link" href="#download" data-i18n="skip">跳到主要内容</a>
 
-<!-- Shared SVG symbols -->
 <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
-  <symbol id="i-logo" viewBox="1.57 2.11 61.39 61.39">
-    <path d="M9 6C8 5 6 6 6 8L9 41C10 50 18 54 27 53L38 52C41 56 45 60 51 60C56 60 60 56 58 52C57 50 54 50 53 52C52 54 49 53 47 50C52 45 53 39 51 33L52 17C52 14 49 13 47 15L37 24C34 23 31 23 28 24Z" fill="#f6f6f3" stroke="#f6f6f3" stroke-width="7" stroke-linejoin="round"/>
-    <path d="M9 6C8 5 6 6 6 8L9 41C10 50 18 54 27 53L38 52C41 56 45 60 51 60C56 60 60 56 58 52C57 50 54 50 53 52C52 54 49 53 47 50C52 45 53 39 51 33L52 17C52 14 49 13 47 15L37 24C34 23 31 23 28 24Z" fill="#050505"/>
-    <g fill="none" stroke="#e9b53a" stroke-width="3"><circle cx="21" cy="37" r="4.6"/><circle cx="37" cy="36" r="4.6"/></g>
-  </symbol>
   <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 1.8l2.3 7.9 7.9 2.3-7.9 2.3L12 22.2l-2.3-7.9L1.8 12l7.9-2.3z" fill="currentColor"/></symbol>
-  <symbol id="i-paw" viewBox="0 0 24 24"><ellipse cx="12" cy="15.6" rx="5.1" ry="4.2" fill="currentColor"/><ellipse cx="5.3" cy="10.6" rx="2.1" ry="2.7" transform="rotate(-24 5.3 10.6)" fill="currentColor"/><ellipse cx="9.5" cy="6.6" rx="2.1" ry="2.8" transform="rotate(-8 9.5 6.6)" fill="currentColor"/><ellipse cx="14.5" cy="6.6" rx="2.1" ry="2.8" transform="rotate(8 14.5 6.6)" fill="currentColor"/><ellipse cx="18.7" cy="10.6" rx="2.1" ry="2.7" transform="rotate(24 18.7 10.6)" fill="currentColor"/></symbol>
-  <symbol id="i-cat" viewBox="0 0 24 24"><path d="M4.2 20.2c-.4-3.7-.2-6.4.7-8.1-1.2-1.6-1.5-3.8-.6-5.3 1-1.4 2.8-.9 3.9.3l1-3.3c.3-.8 1.2-.8 1.5 0l1 3.3c1.1-1.2 2.9-1.7 3.9-.3.9 1.5.6 3.7-.6 5.3.9 1.7 1.1 4.4.7 8.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8.4" cy="10.6" r="1.3" fill="currentColor"/><circle cx="15.6" cy="10.6" r="1.3" fill="currentColor"/></symbol>
-  <symbol id="i-cursor" viewBox="0 0 24 24"><path d="M5 3.2l13.6 8.2-6.1 1.4-2.9 5.8z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
   <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3.5v11.2m0 0l-4.4-4.4M12 14.7l4.4-4.4M4.5 19.5h15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-apple" viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.9-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.3 1.2 9.7.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.5-1-2.5-3.7zM13.9 5.6c.7-.8 1.1-1.9 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.2-.5 2.9-1.3z" fill="currentColor"/></symbol>
   <symbol id="i-win" viewBox="0 0 24 24"><path d="M3 5.5L10.5 4.4V11.5H3V5.5zM11.6 4.3L21 3V11.5H11.6V4.3zM3 12.6H10.5V19.7L3 18.6V12.6zM11.6 12.6H21V21.1L11.6 19.8V12.6z" fill="currentColor"/></symbol>
-  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m0 0l-5.5-5.5M19 12l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3a13.5 13.5 0 0 1 0 18A13.5 13.5 0 0 1 12 3z" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
   <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
-<header class="nav" id="nav">
-  <div class="wrap nav-in">
-    <a class="brand" href="#top" aria-label="CatCursor">
-      <span class="brand-mark"><svg viewBox="1.57 2.11 61.39 61.39" aria-hidden="true"><use href="#i-logo"/></svg></span>
-      <span class="brand-name">CatCursor</span>
-      <span class="ver">v1.1</span>
-    </a>
-    <nav class="nav-links" aria-label="Primary">
-      <a href="#playground" data-i18n="navPlayground">游乐场</a>
-      <a href="#tricks" data-i18n="navFeatures">玩法</a>
-      <a href="#coats" data-i18n="navCoats">形象</a>
-      <a href="#download" data-i18n="navDownload">下载</a>
-    </nav>
-    <div class="nav-right">
-      <label class="lang-switch" for="langSelect" title="Language / 语言">
-        <svg aria-hidden="true"><use href="#i-globe"/></svg>
-        <select id="langSelect" aria-label="Language">
-          <option value="auto" id="langAutoOption">自动（跟随浏览器）</option>
-          <option value="zh">简体中文</option>
-          <option value="en">English</option>
-          <option value="ja">日本語</option>
-          <option value="ko">한국어</option>
-        </select>
-        <svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg>
-      </label>
-      <a class="nav-cta" href="#download">
-        <span data-i18n="navCta">免费下载</span>
-        <svg aria-hidden="true"><use href="#i-arrow"/></svg>
-      </a>
-    </div>
-  </div>
-</header>
+<div class="lang-fab">
+  <label class="lang-switch" for="langSelect" title="Language / 语言">
+    <svg aria-hidden="true"><use href="#i-globe"/></svg>
+    <select id="langSelect" aria-label="Language">
+      <option value="auto" id="langAutoOption">自动（跟随浏览器）</option>
+      <option value="zh">简体中文</option>
+      <option value="en">English</option>
+      <option value="ja">日本語</option>
+      <option value="ko">한국어</option>
+    </select>
+    <svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg>
+  </label>
+</div>
 
 <main id="main">
-
-  <!-- ============ HERO ============ -->
-  <section class="hero" aria-labelledby="heroTitle">
-    <div class="wrap hero-inner">
-      <div class="hero-copy">
-        <span class="badge">
-          <span class="badge-dot" aria-hidden="true"></span>
-          <span data-i18n="heroBadge">v1.1 更新 · 新增双光标模式</span>
-        </span>
-        <h1 id="heroTitle" data-i18n-html="heroTitleHtml">光标照旧，<br><span class="hl">多一只猫</span>跟着。</h1>
-        <p class="hero-lead" data-i18n="heroLead">它跟着你的光标散步、拍爪、翻跟头；拖住毛线球会伸出双爪抱住不放。也可以反过来——让猫直接当光标。</p>
-        <div class="hero-cta">
-          <a class="btn btn-primary" id="heroCta" href="#download" data-os="none">
-            <span class="cta-ic ic-apple" aria-hidden="true"><svg><use href="#i-apple"/></svg></span>
-            <span class="cta-ic ic-win" aria-hidden="true"><svg><use href="#i-win"/></svg></span>
-            <span class="cta-ic ic-down" aria-hidden="true"><svg><use href="#i-download"/></svg></span>
-            <span id="heroCtaText" data-i18n="heroCtaChoose">选择你的系统下载</span>
-          </a>
-          <a class="btn btn-ghost" id="heroTry" href="#playground">
-            <svg class="btn-ic" aria-hidden="true"><use href="#i-cursor"/></svg>
-            <span data-i18n="heroTry">在线逗猫</span>
-          </a>
-        </div>
-        <div class="hero-proof">
-          <div class="avatar-stack" aria-hidden="true">
-            <img src="assets/coat-black.png" alt="" width="460" height="312">
-            <img src="assets/coat-orange.png" alt="" width="460" height="312">
-            <img src="assets/coat-dog.png" alt="" width="460" height="312">
-            <img src="assets/coat-rabbit.png" alt="" width="460" height="312">
-          </div>
-          <span class="proof-text" data-i18n="heroStats">7 款形象 · 43 段原声 · 4 种语言</span>
-        </div>
-        <p class="hero-meta">
-          <span data-i18n="heroMetaOs">macOS 14+ · Windows 10/11</span>
-          <span class="meta-sep" aria-hidden="true"></span>
-          <span data-i18n="heroMetaFree">免费 · 本地运行，无需联网</span>
-        </p>
-      </div>
-
-      <div class="hero-play" id="playground">
-        <span class="hero-sticker" aria-hidden="true">
-          <svg><use href="#i-spark"/></svg>
-          <span data-i18n="heroSticker">NEW · 双光标模式</span>
-        </span>
-        <div class="stage-window">
-          <div class="win-bar">
-            <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="win-title" data-i18n="playgroundTitle">CatCursor 游乐场</span>
-          </div>
-          <div class="stage" id="stage" data-mode="system" tabindex="0" role="group" aria-label="CatCursor 互动游乐场：移动指针或触摸来逗猫" data-i18n-aria="playgroundAria" aria-describedby="stageKeyHint">
-            <div class="stage-sun" aria-hidden="true"></div>
-            <div class="stage-note" aria-hidden="true" data-i18n-html="stickyNoteHtml">记得喝水<br>摸摸猫</div>
-            <div class="yarn" id="yarnBall" role="button" tabindex="0" aria-label="毛线球：按住拖动，松手抛出" data-i18n-aria="yarnAria">
-              <svg viewBox="0 0 64 64" aria-hidden="true">
-                <path d="M6 50 C1 42 8 37 13 42 C18 47 14 54 9 57" fill="none" stroke="#12110F" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="1 6"/>
-                <circle cx="36" cy="32" r="23" fill="#F2B63D" stroke="#FFFDF8" stroke-width="6"/>
-                <circle cx="36" cy="32" r="23" fill="none" stroke="#12110F" stroke-width="2"/>
-                <g fill="none" stroke="#9A650D" stroke-width="2.4" stroke-linecap="round">
-                  <path d="M18 26 C28 30 42 28 54 20"/>
-                  <path d="M17 38 C30 36 44 40 55 34"/>
-                  <path d="M26 52 C28 42 36 32 48 15"/>
-                  <path d="M40 54 C42 44 46 36 58 28"/>
-                  <path d="M20 18 C28 26 36 40 40 52"/>
-                </g>
-                <path d="M24 22 C27 17 33 14 40 14" fill="none" stroke="#FFE2A0" stroke-width="3" stroke-linecap="round"/>
-              </svg>
-            </div>
-            <div class="fake-cursor" id="fakeCursor" aria-hidden="true">
-              <svg viewBox="0 0 28 28"><path d="M4.5 2.6 L4.5 21.4 L10.2 16.4 L14 24.6 L17.9 22.9 L14 14.8 L21.6 14.2 Z" fill="#12110F" stroke="#FFFDF8" stroke-width="2.4" stroke-linejoin="round"/></svg>
-            </div>
-            <div class="cat" id="demoCat">
-              <div class="cat-pos" id="catPos">
-                <div class="cat-shadow" aria-hidden="true"></div>
-                <div class="cat-bubble" id="catBubble" role="status" aria-live="polite"></div>
-                <div class="cat-zzz" aria-hidden="true"><span>z</span><span>z</span><span>Z</span></div>
-                <div class="cat-fx" id="catFx" aria-hidden="true"></div>
-                <div class="cat-hotspot" aria-hidden="true"></div>
-                <div class="cat-dir" id="catDir">
-                  <div class="cat-anim" id="catAnim">
-                    <svg class="cat-svg" viewBox="0 0 152 152" aria-hidden="true">
-                      <g class="cat-outline">
-                        <path class="cat-tail" d="M56 104 C30 104 12 84 15 56 C17 36 27 20 39 14 C45 11 51 17 47 23 C42 31 35 42 35 58 C35 77 47 88 64 88 Z"/>
-                        <path d="M44 88 C44 68 60 61 82 63 L102 65 C115 68 121 82 118 99 C116 111 108 118 98 120 L58 120 C49 116 44 104 44 88 Z"/>
-                        <rect x="52" y="106" width="17" height="32" rx="8.5"/>
-                        <rect x="74" y="110" width="15" height="28" rx="7.5"/>
-                        <rect x="95" y="106" width="17" height="33" rx="8.5"/>
-                        <path d="M73 50 L65 20 C64 14 70 12 74 16 L99 36 Z"/>
-                        <path d="M99 36 L119 14 C123 10 129 14 128 20 L124 54 Z"/>
-                        <path d="M60 64 C60 43 75 33 96 33 C117 33 131 45 131 65 C131 84 115 97 94 97 C74 97 60 84 60 64 Z"/>
-                      </g>
-                      <g class="cat-fill">
-                        <path class="cat-tail" d="M56 104 C30 104 12 84 15 56 C17 36 27 20 39 14 C45 11 51 17 47 23 C42 31 35 42 35 58 C35 77 47 88 64 88 Z"/>
-                        <path d="M44 88 C44 68 60 61 82 63 L102 65 C115 68 121 82 118 99 C116 111 108 118 98 120 L58 120 C49 116 44 104 44 88 Z"/>
-                        <rect x="52" y="106" width="17" height="32" rx="8.5"/>
-                        <rect x="74" y="110" width="15" height="28" rx="7.5"/>
-                        <rect x="95" y="106" width="17" height="33" rx="8.5"/>
-                        <path d="M73 50 L65 20 C64 14 70 12 74 16 L99 36 Z"/>
-                        <path d="M99 36 L119 14 C123 10 129 14 128 20 L124 54 Z"/>
-                        <path d="M60 64 C60 43 75 33 96 33 C117 33 131 45 131 65 C131 84 115 97 94 97 C74 97 60 84 60 64 Z"/>
-                      </g>
-                      <ellipse class="cat-inner-ear" cx="74" cy="33" rx="4.3" ry="7" transform="rotate(-32 74 33)" fill="#3B302A"/>
-                      <ellipse class="cat-inner-ear" cx="117" cy="31" rx="4.1" ry="7" transform="rotate(28 117 31)" fill="#3B302A"/>
-                      <g class="cat-whiskers">
-                        <path d="M128 69 L146 64"/><path d="M129 76 L149 77"/><path d="M127 83 L146 90"/>
-                      </g>
-                      <g class="cat-eyes">
-                        <circle cx="92" cy="63" r="8" fill="none" stroke="#F5BD3F" stroke-width="4.2"/>
-                        <circle cx="115" cy="62" r="7.2" fill="none" stroke="#F5BD3F" stroke-width="4"/>
-                      </g>
-                      <g class="cat-eyes-sleep">
-                        <path d="M84 63 Q92 70 100 63"/><path d="M109 62 Q115.5 68.5 122 62"/>
-                      </g>
-                      <ellipse class="cat-mouth" cx="106" cy="81" rx="4.8" ry="6.2" fill="#F0694B" stroke="#FFFDF8" stroke-width="2"/>
-                      <g class="cat-paw">
-                        <path d="M104 108 C115 106 126 102 133 95" fill="none" stroke="#FFFDF8" stroke-width="18" stroke-linecap="round"/>
-                        <path d="M104 108 C115 106 126 102 133 95" fill="none" stroke="#12110F" stroke-width="9" stroke-linecap="round"/>
-                        <circle cx="134" cy="94" r="8" fill="#12110F" stroke="#FFFDF8" stroke-width="4.5" paint-order="stroke fill"/>
-                      </g>
-                    </svg>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="stage-hint" id="stageHint" data-i18n="stageHint">移动鼠标，或直接点一下舞台</div>
-            <p class="sr-only" id="stageKeyHint" data-i18n="stageKeyHint">方向键移动光标，空格拍爪，M 喵一声，R 转圈</p>
-          </div>
-          <div class="stage-controls">
-            <div class="mode-switch" role="group" aria-label="切换光标模式" data-i18n-aria="modeAria">
-              <button type="button" class="mode-btn is-active" id="modeSystem" data-mode="system" aria-pressed="true">
-                <svg aria-hidden="true"><use href="#i-cursor"/></svg>
-                <span data-i18n="modeSystem">系统光标</span>
-              </button>
-              <button type="button" class="mode-btn" id="modeCat" data-mode="cat" aria-pressed="false">
-                <svg aria-hidden="true"><use href="#i-cat"/></svg>
-                <span data-i18n="modeCat">猫咪光标</span>
-              </button>
-            </div>
-            <div class="act-group" role="group" aria-label="互动">
-              <button type="button" class="act-btn" id="actPaw">
-                <svg aria-hidden="true"><use href="#i-paw"/></svg><span data-i18n="actPaw">拍爪</span>
-              </button>
-              <button type="button" class="act-btn" id="actMeow">
-                <svg aria-hidden="true"><path d="M4 5.5h16v10.2H11l-4.3 3.8v-3.8H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 10.6h.01M12 10.6h.01M15.5 10.6h.01" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span data-i18n="actMeow">喵一声</span>
-              </button>
-              <button type="button" class="act-btn" id="actSpin">
-                <svg aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.4-5.5M19.5 4.5v4.2h-4.2" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="actSpin">转圈</span>
-              </button>
-              <button type="button" class="act-btn" id="actNap" aria-pressed="false">
-                <svg aria-hidden="true"><path d="M19.5 14.2A8.2 8.2 0 0 1 9.8 4.5a8.2 8.2 0 1 0 9.7 9.7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span id="actNapLabel" data-i18n="actNap">打盹</span>
-              </button>
-            </div>
-          </div>
-        </div>
-        <p class="stage-caption" data-i18n="heroStageCaption">↑ 网页模拟体验，装着玩更香。安装后，它会在你真正的桌面上跟着跑。</p>
-      </div>
+  <section class="dl-panel" id="download">
+    <div class="dl-head">
+      <span class="eyebrow"><svg aria-hidden="true"><use href="#i-spark"/></svg><span data-i18n="dlEyebrow">免费下载</span></span>
+      <p data-i18n="dlLead">免费下载，选你的系统就行。两只安装包都很轻，一分钟内就能开始逗猫。</p>
     </div>
-  </section>
-
-  <!-- ============ TICKER ============ -->
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker-track">
-      <span data-i18n="ticker1">拍爪</span><svg><use href="#i-spark"/></svg>
-      <span data-i18n="ticker2">翻跟头</span><svg><use href="#i-spark"/></svg>
-      <span data-i18n="ticker3">抱毛线球</span><svg><use href="#i-spark"/></svg>
-      <span data-i18n="ticker4">转圈摔倒</span><svg><use href="#i-spark"/></svg>
-      <span data-i18n="ticker5">伸懒腰</span><svg><use href="#i-spark"/></svg>
-      <span data-i18n="ticker6">喵一声</span><svg><use href="#i-spark"/></svg>
-      <span data-i18n="ticker7">拖文件伸爪</span><svg><use href="#i-spark"/></svg>
-      <span data-i18n="ticker8">呼噜呼噜</span><svg><use href="#i-spark"/></svg>
-      <span data-i18n="ticker1">拍爪</span><svg><use href="#i-spark"/></svg>
-      <span data-i18n="ticker2">翻跟头</span><svg><use href="#i-spark"/></svg>
-      <span data-i18n="ticker3">抱毛线球</span><svg><use href="#i-spark"/></svg>
-      <span data-i18n="ticker4">转圈摔倒</span><svg><use href="#i-spark"/></svg>
-      <span data-i18n="ticker5">伸懒腰</span><svg><use href="#i-spark"/></svg>
-      <span data-i18n="ticker6">喵一声</span><svg><use href="#i-spark"/></svg>
-      <span data-i18n="ticker7">拖文件伸爪</span><svg><use href="#i-spark"/></svg>
-      <span data-i18n="ticker8">呼噜呼噜</span><svg><use href="#i-spark"/></svg>
-    </div>
-  </div>
-
-  <!-- ============ TRICKS / BENTO ============ -->
-  <section class="section" id="tricks" aria-labelledby="tricksTitle">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <span class="eyebrow"><svg aria-hidden="true"><use href="#i-spark"/></svg><span data-i18n="featEyebrow">01 · 玩法</span></span>
-          <h2 class="sec-title" id="tricksTitle" data-i18n="featTitle">它不只会跟着你。</h2>
-        </div>
-        <p class="sec-lead" data-i18n="featLead">从轻轻一点到随手一拖，每个小动作都有回应。</p>
-      </div>
-
-      <div class="bento">
-        <!-- Tricks card -->
-        <article class="bcard b-tricks">
-          <h3 data-i18n="trickTitle">点、滚、甩，都有戏</h3>
-          <p class="b-lead" data-i18n="trickLead">不用找按钮，手上的动作就是开关。</p>
-          <div class="trick-grid">
-            <div class="trick">
-              <div class="trick-art trick-art-click" aria-hidden="true">
-                <span class="click-ring r1"></span><span class="click-ring r2"></span>
-                <svg class="trick-cursor"><use href="#i-cursor"/></svg>
-                <svg class="trick-paw"><use href="#i-paw"/></svg>
-              </div>
-              <b data-i18n="trickClickTitle">单击 · 拍爪</b>
-              <span data-i18n="trickClickDesc">左拍、右拍、双拍连击，点得越快越起劲。</span>
-            </div>
-            <div class="trick">
-              <div class="trick-art" aria-hidden="true">
-                <span class="mouse-ic"><i></i></span>
-                <svg class="trick-rotate"><path d="M19 12a7 7 0 1 1-2.2-5.1M19 4.5v4h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                <svg class="trick-cat"><use href="#i-cat"/></svg>
-              </div>
-              <b data-i18n="trickScrollTitle">滚轮 · 翻跟头</b>
-              <span data-i18n="trickScrollDesc">页面照常滚动，猫在旁边翻个跟头。</span>
-            </div>
-            <div class="trick">
-              <div class="trick-art" aria-hidden="true">
-                <svg class="trick-snake" viewBox="0 0 78 44"><path d="M4 28 C14 6 24 42 36 20 C46 2 54 38 74 16" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="1 7"/></svg>
-                <svg class="trick-spark s1"><use href="#i-spark"/></svg>
-                <svg class="trick-spark s2"><use href="#i-spark"/></svg>
-                <svg class="trick-cat2"><use href="#i-cat"/></svg>
-              </div>
-              <b data-i18n="trickShakeTitle">猛甩 · 转圈摔倒</b>
-              <span data-i18n="trickShakeDesc">轻轻摇会转圈冒爱心，猛甩直接四脚朝天。</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Yarn card -->
-        <article class="bcard b-yarn">
-          <div class="yarn-art" aria-hidden="true">
-            <svg viewBox="0 0 170 140">
-              <path d="M6 116 C30 102 46 128 68 108 C86 92 96 108 112 86" fill="none" stroke="#F2B63D" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="2 8"/>
-              <circle cx="122" cy="66" r="43" fill="#F2B63D" stroke="#FFFDF8" stroke-width="8"/>
-              <circle cx="122" cy="66" r="43" fill="none" stroke="#12110F" stroke-width="3"/>
-              <g fill="none" stroke="#9A650D" stroke-width="4" stroke-linecap="round">
-                <path d="M88 54 C102 62 132 58 156 42"/>
-                <path d="M86 76 C108 72 138 80 160 66"/>
-                <path d="M102 102 C108 82 124 62 148 32"/>
-                <path d="M128 106 C132 88 142 72 162 56"/>
-                <path d="M92 40 C106 54 122 80 132 102"/>
-              </g>
-              <path d="M100 42 C106 32 118 26 132 26" fill="none" stroke="#FFE2A0" stroke-width="5" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <span class="b-tagline" data-i18n="yarnTag2">真实滚动</span>
-          <h3 data-i18n="yarnTitle">毛线球，抱住就不撒手</h3>
-          <p class="b-lead" data-i18n="yarnLead">左键按住球体或绳尾，稍停或一拖，它就会伸出双爪抱起来；松手一抛，球带着物理滚动飞出去。</p>
-          <div class="b-tags"><span data-i18n="yarnTag1">可拖拽</span><span data-i18n="yarnTag2">真实滚动</span></div>
-        </article>
-
-        <!-- Dual cursor card -->
-        <article class="bcard b-dual">
-          <span class="eyebrow mini"><svg aria-hidden="true"><use href="#i-spark"/></svg>NEW</span>
-          <h3 data-i18n="dualTitle">一猫两用，光标随心换</h3>
-          <p class="b-lead" data-i18n="dualLead">在菜单栏一键切换，不用重启：系统箭头照旧，猫在旁边跟；或者隐藏箭头，让猫直接当指针。</p>
-          <div class="dual-visual" aria-hidden="true">
-            <div class="dual-row">
-              <svg class="dual-cursor"><use href="#i-cursor"/></svg>
-              <span class="dual-arrow">+</span>
-              <span class="dual-face"><svg><use href="#i-cat"/></svg></span>
-              <b data-i18n="modeSystem">系统光标</b>
-            </div>
-            <div class="dual-row dark">
-              <span class="dual-face big"><svg><use href="#i-cat"/></svg><i></i></span>
-              <b data-i18n="modeCat">猫咪光标</b>
-            </div>
-          </div>
-          <p class="dual-foot"><svg aria-hidden="true"><use href="#i-spark"/></svg><span data-i18n="dualEmergency">紧急热键立刻恢复系统光标</span></p>
-        </article>
-
-        <!-- Hug file card -->
-        <article class="bcard b-hug">
-          <div class="hug-art" aria-hidden="true">
-            <span class="hug-file">
-              <svg viewBox="0 0 60 70"><path d="M8 6h30l14 14v44H8z" fill="#FFFDF8" stroke="#12110F" stroke-width="3" stroke-linejoin="round"/><path d="M38 6v14h14" fill="none" stroke="#12110F" stroke-width="3" stroke-linejoin="round"/><path d="M18 38h24M18 47h16" stroke="#12110F" stroke-width="3" stroke-linecap="round"/></svg>
-              <em>cat.png</em>
-            </span>
-            <span class="hug-paw p1"><svg><use href="#i-paw"/></svg></span>
-            <span class="hug-paw p2"><svg><use href="#i-paw"/></svg></span>
-            <svg class="hug-move" viewBox="0 0 70 20"><path d="M4 10h56M50 4l8 6-8 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-          <h3 data-i18n="hugTitle">拖文件，它帮你抱住</h3>
-          <p class="b-lead" data-i18n="hugLead">在桌面或文件夹里拖动文件、图标时，它站起身伸出双前爪抱住跟着走，松手才放下。全程不拦截，文件照常拖拽。</p>
-        </article>
-
-        <!-- Sound card -->
-        <article class="bcard b-sound">
-          <div class="sound-top"><span class="sound-num">43</span><span class="sound-unit" data-i18n="soundBigUnit">段原声</span></div>
-          <div class="wave" aria-hidden="true">
-            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-          </div>
-          <h3 data-i18n="soundTitle">43 段原声，自带音效组</h3>
-          <p class="b-lead" data-i18n="soundLead">猫叫、狗吠、仓鼠吱吱、拍爪、呼噜、摔倒、睡眠循环……每只动物都有各自的音色与叫法。</p>
-        </article>
-      </div>
-
-      <div class="extras">
-        <p class="extras-title"><svg aria-hidden="true"><use href="#i-spark"/></svg><span data-i18n="moreTitle">还有一堆小动作</span></p>
-        <div class="extras-grid">
-          <div class="extra">
-            <span class="extra-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 18.5h14M7 18.5v-5.2c0-1.3 1-2.3 2.3-2.3h5.4c1.3 0 2.3 1 2.3 2.3v5.2M6 10V7.8C6 6.2 7.2 5 8.8 5h6.4C16.8 5 18 6.2 18 7.8V10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <span data-i18n="more1">停久了：坐下 → 趴下 → 睡着</span>
-          </div>
-          <div class="extra">
-            <span class="extra-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 10c5 3 11 3 16-1M5 16c4-1 9 0 13 2M9 4.2c3 4 5 9 5.5 15.2M15 4.4c-2 3.2-3 6-3.2 8.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
-            <span data-i18n-html="more2"><kbd>⌥L</kbd> / <kbd>Alt+L</kbd> 头顶转沙滩球</span>
-          </div>
-          <div class="extra">
-            <span class="extra-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="15.5" cy="12" r="3" fill="currentColor"/></svg></span>
-            <span data-i18n="more3">预设 A / B：右键滚轮照常，或原味娱乐</span>
-          </div>
-          <div class="extra">
-            <span class="extra-ic" aria-hidden="true"><svg><use href="#i-globe"/></svg></span>
-            <span data-i18n="more4">中 / 英 / 日 / 韩，跟随系统自动切换</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ COATS ============ -->
-  <section class="section coats-sec" id="coats" aria-labelledby="coatsTitle">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <span class="eyebrow"><svg aria-hidden="true"><use href="#i-spark"/></svg><span data-i18n="coatsEyebrow">02 · 形象</span></span>
-          <h2 class="sec-title" id="coatsTitle" data-i18n="coatsTitle">七位室友，随时换班。</h2>
-        </div>
-        <p class="sec-lead" data-i18n="coatsLead">全部开放，无需解锁。在菜单「皮肤」里一键切换，每只都有自己的原声与音色。</p>
-      </div>
-
-      <article class="coat-feature" id="coatFeature" data-coat="black" aria-live="polite">
-        <div class="coat-art">
-          <span class="coat-bignum" id="coatBigNum" aria-hidden="true">01</span>
-          <span class="coat-badge"><svg aria-hidden="true"><use href="#i-spark"/></svg><span id="coatIndex">01 / 07</span></span>
-          <img id="coatImg" src="assets/coat-black.png" alt="黑猫" width="460" height="312">
-        </div>
-        <div class="coat-info">
-          <div class="coat-meta">
-            <span class="coat-pill voice" id="coatVoice">喵</span>
-            <span class="coat-pill" id="coatPitch">清亮 ×1.06</span>
-          </div>
-          <h3 id="coatName">黑猫</h3>
-          <p id="coatDesc">招牌黑猫，两只金色圆眼睛像纽扣。叫声清亮一点，跟它本人一样精神。</p>
-          <div class="coat-foot">
-            <span class="coat-unlocked"><svg aria-hidden="true"><use href="#i-paw"/></svg><span data-i18n="coatsUnlocked">7 / 7 已解锁</span></span>
-            <span class="coat-serial">CATCURSOR · CHARACTER CARD</span>
-          </div>
-        </div>
-      </article>
-
-      <div class="coat-picker" id="coatPicker" role="group" aria-label="选择猫咪或动物形象" data-i18n-aria="coatsPickerAria">
-        <button type="button" class="coat-opt is-active" data-coat="black" aria-pressed="true">
-          <span class="coat-opt-num">01</span><img src="assets/coat-black.png" alt="" width="460" height="312"><span class="coat-opt-name" data-i18n="coatBlack">黑猫</span>
-        </button>
-        <button type="button" class="coat-opt" data-coat="orange" aria-pressed="false">
-          <span class="coat-opt-num">02</span><img src="assets/coat-orange.png" alt="" width="460" height="312"><span class="coat-opt-name" data-i18n="coatOrange">橘猫</span>
-        </button>
-        <button type="button" class="coat-opt" data-coat="dog" aria-pressed="false">
-          <span class="coat-opt-num">03</span><img src="assets/coat-dog.png" alt="" width="460" height="312"><span class="coat-opt-name" data-i18n="coatDog">棕狗</span>
-        </button>
-        <button type="button" class="coat-opt" data-coat="pug" aria-pressed="false">
-          <span class="coat-opt-num">04</span><img src="assets/coat-pug.png" alt="" width="460" height="312"><span class="coat-opt-name" data-i18n="coatPug">巴哥</span>
-        </button>
-        <button type="button" class="coat-opt" data-coat="dachshund" aria-pressed="false">
-          <span class="coat-opt-num">05</span><img src="assets/coat-dachshund.png" alt="" width="460" height="312"><span class="coat-opt-name" data-i18n="coatDachshund">腊肠犬</span>
-        </button>
-        <button type="button" class="coat-opt" data-coat="hamster" aria-pressed="false">
-          <span class="coat-opt-num">06</span><img src="assets/coat-hamster.png" alt="" width="460" height="312"><span class="coat-opt-name" data-i18n="coatHamster">金丝仓鼠</span>
-        </button>
-        <button type="button" class="coat-opt" data-coat="rabbit" aria-pressed="false">
-          <span class="coat-opt-num">07</span><img src="assets/coat-rabbit.png" alt="" width="460" height="312"><span class="coat-opt-name" data-i18n="coatRabbit">灰兔</span>
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ DOWNLOAD ============ -->
-  <section class="section dl-sec" id="download" aria-labelledby="dlTitle">
-    <div class="wrap">
-      <div class="dl-panel">
-        <div class="dl-glow" aria-hidden="true"></div>
-        <div class="dl-eyes" aria-hidden="true"><i></i><i></i></div>
-        <div class="dl-head">
-          <span class="eyebrow"><svg aria-hidden="true"><use href="#i-spark"/></svg><span data-i18n="dlEyebrow">03 · 下载</span></span>
-          <h2 class="sec-title" id="dlTitle" data-i18n="dlTitle">把这只猫领回桌面。</h2>
-          <p data-i18n="dlLead">免费下载，选你的系统就行。两只安装包都很轻，一分钟内就能开始逗猫。</p>
-        </div>
-        <div class="dl-grid">
-          <div class="dl-card" data-os="mac">
-            <span class="rec-badge" hidden data-i18n="dlRecommended">推荐 · 你的系统</span>
-            <div class="dl-top">
-              <span class="os-icon" aria-hidden="true"><svg><use href="#i-apple"/></svg></span>
-              <div>
-                <h3 data-i18n="macTitle">macOS 版</h3>
-                <p class="dl-sub" data-i18n="macSub">通用 DMG · Apple 芯片 + Intel 通用</p>
-              </div>
-            </div>
-            <a class="dl-btn dl-mac-btn" href="./downloads/CatCursor.dmg" download>
-              <svg aria-hidden="true"><use href="#i-download"/></svg><span data-i18n="dlMac">下载 CatCursor.dmg</span>
-            </a>
-            <p class="dl-meta" data-i18n="macMeta">macOS 14 及以上 · 约 2.6 MB</p>
-            <div class="dl-note">
-              <b data-i18n="macNoteTitle">首次打开</b>
-              <p data-i18n-html="macNoteHtml">未做 Apple 公证：右键 <code>CatCursor.app</code> → 打开，之后就能正常双击。</p>
-            </div>
-          </div>
-
-          <div class="dl-card" data-os="win">
-            <span class="rec-badge" hidden data-i18n="dlRecommended">推荐 · 你的系统</span>
-            <div class="dl-top">
-              <span class="os-icon" aria-hidden="true"><svg><use href="#i-win"/></svg></span>
-              <div>
-                <h3 data-i18n="winTitle">Windows 版</h3>
-                <p class="dl-sub" data-i18n="winSub">单文件绿色 EXE · 无需安装</p>
-              </div>
-            </div>
-            <a class="dl-btn dl-win-btn" href="./downloads/CatCursor.exe" download>
-              <svg aria-hidden="true"><use href="#i-download"/></svg><span data-i18n="dlWin">下载 CatCursor.exe</span>
-            </a>
-            <p class="dl-meta" data-i18n="winMeta">Windows 10 / 11（64 位 x64）· 约 12.6 MB</p>
-            <div class="dl-note">
-              <b data-i18n="winNoteTitle">首次运行</b>
-              <p data-i18n-html="winNoteHtml">未做商业签名：SmartScreen 提示时点「更多信息」→「仍要运行」。单文件绿色版，无需安装。</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="shortcuts">
-          <p class="shortcuts-title"><svg aria-hidden="true"><use href="#i-spark"/></svg><span data-i18n="shortcutsTitle">记住这几个键，随时叫猫、随时收猫</span></p>
-          <div class="shortcuts-grid">
-            <div class="sc">
-              <b data-i18n="scShow">显示 / 隐藏</b>
-              <span class="keys"><kbd>⌘</kbd><kbd>⌥</kbd><kbd>Esc</kbd></span>
-              <span class="keys alt"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>Esc</kbd></span>
-            </div>
-            <div class="sc">
-              <b data-i18n="scMeow">喵一声</b>
-              <span class="keys"><kbd>⌥</kbd><kbd>M</kbd></span>
-              <span class="keys alt"><kbd>Alt</kbd><kbd>M</kbd></span>
-            </div>
-            <div class="sc">
-              <b data-i18n="scBall">沙滩球</b>
-              <span class="keys"><kbd>⌥</kbd><kbd>L</kbd></span>
-              <span class="keys alt"><kbd>Alt</kbd><kbd>L</kbd></span>
-            </div>
-            <div class="sc sc-sos">
-              <b data-i18n="scSos">紧急恢复系统光标</b>
-              <span class="keys"><kbd>⌃</kbd><kbd>⌥</kbd><kbd>⇧</kbd><kbd>⌘</kbd><kbd>Esc</kbd></span>
-              <span class="keys alt"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>Shift</kbd><kbd>Esc</kbd></span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Coffee -->
-      <div class="coffee-card" id="coffee">
-        <div class="coffee-left">
-          <span class="coffee-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v7a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z"/><path d="M6 2v3M10 2v3M14 2v3"/></svg>
-          </span>
+    <div class="dl-grid">
+      <div class="dl-card" data-os="mac">
+        <span class="rec-badge" hidden data-i18n="dlRecommended">推荐 · 你的系统</span>
+        <div class="dl-top">
+          <span class="os-icon" aria-hidden="true"><svg><use href="#i-apple"/></svg></span>
           <div>
-            <h2 data-i18n="coffeeTitle">请小猫喝杯咖啡</h2>
-            <p data-i18n="coffeeBody">免费下载使用。如果喜欢它，欢迎打赏支持后续维护，感谢每一份心意。</p>
-            <div class="coffee-link-text">buymeacoffee.com/refanbanzhang</div>
+            <h2 data-i18n="macTitle">macOS 版</h2>
+            <p class="dl-sub" data-i18n="macSub">通用 DMG · Apple 芯片 + Intel 通用</p>
           </div>
         </div>
-        <a class="bmc-btn" href="https://buymeacoffee.com/refanbanzhang" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v7a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z"/><path d="M6 2v3M10 2v3M14 2v3"/></svg>
-          <span data-i18n="coffeeCta">Buy me a coffee</span>
+        <a class="dl-btn dl-mac-btn" href="./downloads/CatCursor.dmg" download>
+          <svg aria-hidden="true"><use href="#i-download"/></svg><span data-i18n="dlMac">下载 CatCursor.dmg</span>
         </a>
+        <p class="dl-meta" data-i18n="macMeta">macOS 14 及以上 · 约 2.6 MB</p>
+        <div class="dl-note">
+          <b data-i18n="macNoteTitle">首次打开</b>
+          <p data-i18n-html="macNoteHtml">未做 Apple 公证：右键 <code>CatCursor.app</code> → 打开，之后就能正常双击。</p>
+        </div>
+      </div>
+
+      <div class="dl-card" data-os="win">
+        <span class="rec-badge" hidden data-i18n="dlRecommended">推荐 · 你的系统</span>
+        <div class="dl-top">
+          <span class="os-icon" aria-hidden="true"><svg><use href="#i-win"/></svg></span>
+          <div>
+            <h2 data-i18n="winTitle">Windows 版</h2>
+            <p class="dl-sub" data-i18n="winSub">单文件绿色 EXE · 无需安装</p>
+          </div>
+        </div>
+        <a class="dl-btn dl-win-btn" href="./downloads/CatCursor.exe" download>
+          <svg aria-hidden="true"><use href="#i-download"/></svg><span data-i18n="dlWin">下载 CatCursor.exe</span>
+        </a>
+        <p class="dl-meta" data-i18n="winMeta">Windows 10 / 11（64 位 x64）· 约 12.6 MB</p>
+        <div class="dl-note">
+          <b data-i18n="winNoteTitle">首次运行</b>
+          <p data-i18n-html="winNoteHtml">未做商业签名：SmartScreen 提示时点「更多信息」→「仍要运行」。单文件绿色版，无需安装。</p>
+        </div>
       </div>
     </div>
   </section>
-</main>
 
-<footer>
-  <div class="wrap foot">
-    <div class="foot-brand">
-      <span class="brand-mark small"><svg viewBox="1.57 2.11 61.39 61.39" aria-hidden="true"><use href="#i-logo"/></svg></span>
-      <span data-i18n-html="footerText">CatCursor · 个人学习项目 · 猫的美术与原型致敬 <b>@bitan_builds</b></span>
-    </div>
-    <div class="foot-right">
-      <span data-i18n="footerNote">所有动作都在本机完成，不上传任何数据</span>
-      <a href="#top" data-i18n="footerTop">回到顶部 ↑</a>
-    </div>
-  </div>
-</footer>
+  <p class="credit">
+    <span data-i18n-html="footerText">CatCursor · 个人学习项目 · 猫的美术与原型致敬 <b>@bitan_builds</b></span>
+    <span class="credit-sep" aria-hidden="true">·</span>
+    <span data-i18n="footerNote">所有动作都在本机完成，不上传任何数据</span>
+  </p>
+</main>
 
 <script src="app.js"></script>
 </body>
